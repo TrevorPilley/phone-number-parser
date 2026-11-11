@@ -48,7 +48,8 @@ public class CountryInfo_Asia_Tests
         Assert.False(countryInfo.IsArabLeagueMember);
         Assert.False(countryInfo.IsEuropeanUnionMember);
         Assert.False(countryInfo.IsNatoMember);
-        Assert.Equal("JP", countryInfo.Iso3166Code);
+        Assert.Equal("JP", countryInfo.Iso3166Alpha2Code);
+        Assert.Equal("JPN", countryInfo.Iso3166Alpha3Code);
         Assert.True(countryInfo.IsOecdMember);
         Assert.Equal("Japan", countryInfo.Name);
         Assert.Equal([4, 3, 2, 1], countryInfo.NdcLengths);
