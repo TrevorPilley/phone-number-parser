@@ -240,6 +240,7 @@ public class CountryInfoTests
     [InlineData("(06) 166/80666")]
     [InlineData("A sentence containing a valid international formatted number +42216680666 within it.")]
     [InlineData("A sentence containing a valid national formatted number (06166) 80666 within it.")]
+    [InlineData("422 appears in text before the number +422 166 80666")]
     public void ReadNationalSignificantNumber_With_TrunkPrefix_MultiDigit(string value) =>
         Assert.Equal(
             "16680666",
@@ -267,6 +268,7 @@ public class CountryInfoTests
     [InlineData("123/456/78")]
     [InlineData("A sentence containing a valid international formatted number +42212345678 within it.")]
     [InlineData("A sentence containing a valid national formatted number 123 45678 within it.")]
+    [InlineData("422 appears in text before the number +422 123 45678")]
     public void ReadNationalSignificantNumber_Without_TrunkPrefix(string value) =>
         Assert.Equal(
             "12345678",

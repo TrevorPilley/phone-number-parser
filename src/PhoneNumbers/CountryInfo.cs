@@ -45,17 +45,17 @@ public sealed partial class CountryInfo : IEquatable<CountryInfo>
     private static readonly ReadOnlyCollection<int> s_ndc_6 = new([6]);
     private static readonly ReadOnlyCollection<int> s_ndc_6_5_4_3_1 = new([6, 5, 4, 3, 1]);
 
-    private static readonly ReadOnlyCollection<int> s_nsn_4_5_6_7_8_9_10_11_12 = new ([4, 5, 6, 7, 8, 9, 10, 11, 12]);
-    private static readonly ReadOnlyCollection<int> s_nsn_4_5_6_7_8_9_10_11_12_13 = new ([4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
-    private static readonly ReadOnlyCollection<int> s_nsn_4_5_6_7_8_9_10_11_12_13_14 = new ([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-    private static readonly ReadOnlyCollection<int> s_nsn_4_5_8_12 = new ([4, 5, 8, 12]);
-    private static readonly ReadOnlyCollection<int> s_nsn_4_8 = new ([4, 8]);
-    private static readonly ReadOnlyCollection<int> s_nsn_5 = new ([5]);
-    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8 = new ([5, 6, 7, 8]);
-    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8_9_10 = new ([5, 6, 7, 8, 9, 10]);
-    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8_9_10_11 = new ([5, 6, 7, 8, 9, 10, 11]);
-    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8_9_10_11_12 = new ([5, 6, 7, 8, 9, 10, 11, 12]);
-    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8_9_10_11_12_13_14_15 = new ([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+    private static readonly ReadOnlyCollection<int> s_nsn_4_5_6_7_8_9_10_11_12 = new([4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    private static readonly ReadOnlyCollection<int> s_nsn_4_5_6_7_8_9_10_11_12_13 = new([4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    private static readonly ReadOnlyCollection<int> s_nsn_4_5_6_7_8_9_10_11_12_13_14 = new([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    private static readonly ReadOnlyCollection<int> s_nsn_4_5_8_12 = new([4, 5, 8, 12]);
+    private static readonly ReadOnlyCollection<int> s_nsn_4_8 = new([4, 8]);
+    private static readonly ReadOnlyCollection<int> s_nsn_5 = new([5]);
+    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8 = new([5, 6, 7, 8]);
+    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8_9_10 = new([5, 6, 7, 8, 9, 10]);
+    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8_9_10_11 = new([5, 6, 7, 8, 9, 10, 11]);
+    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8_9_10_11_12 = new([5, 6, 7, 8, 9, 10, 11, 12]);
+    private static readonly ReadOnlyCollection<int> s_nsn_5_6_7_8_9_10_11_12_13_14_15 = new([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
     private static readonly ReadOnlyCollection<int> s_nsn_6 = new([6]);
     private static readonly ReadOnlyCollection<int> s_nsn_6_7_8_9 = new([6, 7, 8, 9]);
     private static readonly ReadOnlyCollection<int> s_nsn_6_7_8_9_10 = new([6, 7, 8, 9, 10]);
@@ -266,41 +266,83 @@ public sealed partial class CountryInfo : IEquatable<CountryInfo>
     /// <summary>
     /// Gets a value indicating whether the specified value has the calling code for this country.
     /// </summary>
-    /// <param name="value">A string containing a phone number in international format (e.g. +XX).</param>
+    /// <param name="value">A span containing a phone number in international format (e.g. +XX).</param>
     /// <returns>True if the value has the calling code for this country, otherwise false.</returns>
-    internal bool HasCallingCode(string value)
+    internal bool HasCallingCode(ReadOnlySpan<char> value)
     {
-        if (value is null)
-        {
-            return false;
-        }
+        var plusIndex = value.IndexOf(Chars.Plus);
 
-        var plusIdx = value.IndexOf(Chars.Plus, StringComparison.Ordinal);
-
-        return plusIdx >= 0 && value.IndexOf(CallingCode, StringComparison.Ordinal) == plusIdx + 1;
+        return plusIndex >= 0 &&
+            value[(plusIndex + 1)..].StartsWith(CallingCode, StringComparison.Ordinal);
     }
 
     /// <summary>
     /// Reads the national significant number (NSN) from the specified phone number value.
     /// </summary>
-    /// <param name="value">A string containing a phone number.</param>
+    /// <param name="value">A span containing a phone number.</param>
     /// <returns>The national significant number (NSN).</returns>
     /// <remarks>This excludes the CallingCode, TrunkPrefix and any non digit characters.</remarks>
-    internal string ReadNationalSignificantNumber(string value)
+    internal string ReadNationalSignificantNumber(ReadOnlySpan<char> value)
     {
-        if (string.IsNullOrWhiteSpace(value))
+        Debug.Assert(NsnLengths.Count > 0);
+
+        if (value.IsEmpty || value.IsWhiteSpace())
         {
             return string.Empty;
         }
 
-        var startIdx = 0;
+        var startIndex = 0;
+        var plusIndex = value.IndexOf(Chars.Plus);
 
-        if (HasCallingCode(value))
+        if (plusIndex >= 0 &&
+            value[(plusIndex + 1)..].StartsWith(CallingCode, StringComparison.Ordinal))
         {
-            startIdx = value.IndexOf(CallingCode, StringComparison.Ordinal) + CallingCode.Length;
+            startIndex = plusIndex + 1 + CallingCode.Length;
         }
 
-        return ReadNationalSignificantNumber(value, startIdx);
+        var trunkPrefixLength = HasTrunkPrefix ? TrunkPrefix!.Length : 0;
+        Span<char> ar = stackalloc char[NsnLengths.Max() + trunkPrefixLength];
+        var arPos = 0;
+        var startsWithTrunkPrefix = HasTrunkPrefix;
+
+        for (var i = startIndex; i < value.Length; i++)
+        {
+            var charVal = value[i];
+
+            if (IsDigit(charVal))
+            {
+                if (arPos >= ar.Length)
+                {
+                    return string.Empty;
+                }
+
+                if (startsWithTrunkPrefix && arPos < trunkPrefixLength)
+                {
+                    startsWithTrunkPrefix &= TrunkPrefix![arPos] == charVal;
+                }
+
+                ar[arPos++] = charVal;
+            }
+            else if (IsDelimiter(charVal) ||
+                IsSeparator(charVal) && (startsWithTrunkPrefix && IsValidNsnLength(arPos - trunkPrefixLength) || (!startsWithTrunkPrefix && IsValidNsnLength(arPos))))
+            {
+                break;
+            }
+        }
+
+        if (arPos == 0)
+        {
+            return string.Empty;
+        }
+
+        if (startsWithTrunkPrefix)
+        {
+            return IsValidNsnLength(arPos - trunkPrefixLength)
+                ? ar.Slice(trunkPrefixLength, arPos - trunkPrefixLength).ToString()
+                : string.Empty;
+        }
+
+        return IsValidNsnLength(arPos) ? ar.Slice(0, arPos).ToString() : string.Empty;
     }
 
     /// <summary>
@@ -326,53 +368,4 @@ public sealed partial class CountryInfo : IEquatable<CountryInfo>
 
     private bool IsValidNsnLength(int length) =>
         NsnLengths.Contains(length);
-
-    private string ReadNationalSignificantNumber(string value, int startPos)
-    {
-        Debug.Assert(NsnLengths.Count > 0, "NsnLengths.Count > 0");
-
-        var trunkPrefixLength = HasTrunkPrefix ? TrunkPrefix!.Length : 0;
-        Span<char> ar = stackalloc char[NsnLengths.Max() + trunkPrefixLength];
-        var arPos = 0;
-        var startsWithTrunkPrefix = HasTrunkPrefix;
-
-        for (var i = startPos; i < value.Length; i++)
-        {
-            var charVal = value[i];
-
-            if (IsDigit(charVal))
-            {
-                if (arPos >= ar.Length)
-                {
-                    return string.Empty;
-                }
-
-                if (startsWithTrunkPrefix && arPos < trunkPrefixLength)
-                {
-                    startsWithTrunkPrefix &= TrunkPrefix![arPos] == charVal;
-                }
-
-                ar[arPos++] = charVal;
-            }
-            else if (IsDelimiter(charVal)
-                || IsSeparator(charVal) && (startsWithTrunkPrefix && IsValidNsnLength(arPos - trunkPrefixLength) || (!startsWithTrunkPrefix && IsValidNsnLength(arPos))))
-            {
-                break;
-            }
-        }
-
-        if (arPos == 0)
-        {
-            return string.Empty;
-        }
-
-        if (startsWithTrunkPrefix)
-        {
-            return IsValidNsnLength(arPos - trunkPrefixLength) ?
-                ar.Slice(trunkPrefixLength, arPos - trunkPrefixLength).ToString()
-                : string.Empty;
-        }
-
-        return IsValidNsnLength(arPos) ? ar.Slice(0, arPos).ToString() : string.Empty;
-    }
 }

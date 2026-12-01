@@ -25,7 +25,7 @@ internal sealed class GBPhoneNumberParser : DefaultPhoneNumberParser
 
     /// <inheritdoc/>
     /// <remarks>By the time this method is called, nsnValue will have been validated against the <see cref="CountryInfo"/>.NsnLengths and contain digits only.</remarks>
-    protected override (string? NationalDestinationCode, string? SubscriberNumber, CountryNumber? CountryNumber) ParseNdcAndSn(string nsnValue)
+    protected override (string? NationalDestinationCode, string? SubscriberNumber, CountryNumber? CountryNumber) ParseNdcAndSn(ReadOnlySpan<char> nsnValue)
     {
         var ndcLength = 0;
         PhoneNumberKind phoneNumberKind = default;
@@ -39,7 +39,7 @@ internal sealed class GBPhoneNumberParser : DefaultPhoneNumberParser
                 {
                     ndcLength = 3;
                 }
-                else if (_fiveDigitGeoNdcs.Exists(x => nsnValue.StartsWith(x.NationalDestinationCodeRanges![0].From, StringComparison.Ordinal)))
+                else if (HasFiveDigitGeoNdc(nsnValue))
                 {
                     ndcLength = 5;
                 }
@@ -67,11 +67,31 @@ internal sealed class GBPhoneNumberParser : DefaultPhoneNumberParser
         var ndc = nsnValue[0..ndcLength];
         var sn = nsnValue[ndcLength..];
 
-        var countryNumber = CountryNumbers
-            .Find(x => x.Kind == phoneNumberKind &&
-                x.NationalDestinationCodeRanges!.Exists(x => x.Contains(ndc)) &&
-                x.SubscriberNumberRanges.Exists(x => x.Contains(sn)));
+        CountryNumber? countryNumber = null;
+        foreach (var candidate in CountryNumbers)
+        {
+            if (candidate.Kind == phoneNumberKind &&
+                candidate.NationalDestinationCodeRanges.ContainsAny(ndc) &&
+                candidate.SubscriberNumberRanges.ContainsAny(sn))
+            {
+                countryNumber = candidate;
+                break;
+            }
+        }
 
-        return (ndc, sn, countryNumber);
+        return (ndc.ToString(), sn.ToString(), countryNumber);
+    }
+
+    private bool HasFiveDigitGeoNdc(ReadOnlySpan<char> nsnValue)
+    {
+        foreach (var countryNumber in _fiveDigitGeoNdcs)
+        {
+            if (nsnValue.StartsWith(countryNumber.NationalDestinationCodeRanges![0].From, StringComparison.Ordinal))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

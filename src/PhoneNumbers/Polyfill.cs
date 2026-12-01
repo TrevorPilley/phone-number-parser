@@ -144,6 +144,16 @@ namespace PhoneNumbers
 
         #endif //NETSTANDARD2_0
 
+        #if NETSTANDARD2_0_OR_GREATER
+
+        extension(System.Int64 target)
+        {
+            internal static long Parse(ReadOnlySpan<char> value, IFormatProvider? provider) =>
+                long.Parse(value.ToString(), System.Globalization.NumberStyles.Integer, provider);
+        }
+
+        #endif //NETSTANDARD2_0_OR_GREATER
+
         #if NET && !NET11_0_OR_GREATER
 
         internal static int LastIndexOf(this string target, char value, System.StringComparison comparisonType) =>
