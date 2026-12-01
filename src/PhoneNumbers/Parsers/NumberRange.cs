@@ -42,7 +42,7 @@ internal sealed class NumberRange
     internal static NumberRange Create(string value) =>
         s_numberRangeCache.GetOrAdd(
             value,
-            x =>
+            static x =>
             {
                 var separatorIndex = x.IndexOf(Chars.Hyphen, StringComparison.Ordinal);
 
