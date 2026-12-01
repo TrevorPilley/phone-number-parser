@@ -9,9 +9,9 @@ internal sealed class NumberRange
 {
     private static readonly ConcurrentDictionary<string, NumberRange> s_numberRangeCache = new(StringComparer.Ordinal);
 
-    private readonly long _fromIntValue;
+    private readonly long _fromLongValue;
     private readonly bool _isSingleNumber;
-    private readonly long _toIntValue;
+    private readonly long _toLongValue;
 
     private NumberRange(string from, string to)
     {
@@ -26,11 +26,11 @@ internal sealed class NumberRange
 
         if (!_isSingleNumber)
         {
-            _fromIntValue = long.Parse(From, CultureInfo.InvariantCulture);
-            _toIntValue = long.Parse(To, CultureInfo.InvariantCulture);
+            _fromLongValue = long.Parse(From, CultureInfo.InvariantCulture);
+            _toLongValue = long.Parse(To, CultureInfo.InvariantCulture);
 
 #pragma warning disable S3236
-            ArgumentOutOfRangeException.ThrowIfLessThan(_toIntValue, _fromIntValue, nameof(to));
+            ArgumentOutOfRangeException.ThrowIfLessThan(_toLongValue, _fromLongValue, nameof(to));
 #pragma warning restore S3236
         }
     }
@@ -61,7 +61,7 @@ internal sealed class NumberRange
                     x[(separatorIndex + 1)..]);
             });
 
-    internal bool Contains(string value)
+    internal bool Contains(ReadOnlySpan<char> value)
     {
         if (_isSingleNumber)
         {
@@ -74,9 +74,9 @@ internal sealed class NumberRange
             return false;
         }
 
-        var intValue = long.Parse(value, CultureInfo.InvariantCulture);
+        var longValue = long.Parse(value, CultureInfo.InvariantCulture);
 
-        return intValue >= _fromIntValue && intValue <= _toIntValue;
+        return longValue >= _fromLongValue && longValue <= _toLongValue;
     }
 
     [System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]

@@ -35,7 +35,7 @@ internal class DefaultPhoneNumberParser : PhoneNumberParser
     /// Parses the national destination code, subscriber number and respective <see cref="CountryNumber"/>.
     /// </summary>
     /// <remarks>By the time this method is called, nsnValue will have been validated against the <see cref="CountryInfo"/>.NsnLengths and contain digits only.</remarks>
-    protected virtual (string? NationalDestinationCode, string? SubscriberNumber, CountryNumber? CountryNumber) ParseNdcAndSn(string nsnValue)
+    protected virtual (string? NationalDestinationCode, string? SubscriberNumber, CountryNumber? CountryNumber) ParseNdcAndSn(ReadOnlySpan<char> nsnValue)
     {
         if (Country.HasNationalDestinationCodes)
         {
@@ -47,15 +47,15 @@ internal class DefaultPhoneNumberParser : PhoneNumberParser
                 }
 
                 // Necessary as some countries (e.g. Türkiye) have NDCs but also have some SNs without NDCs.
-                var ndc = len > 0 ? nsnValue[0..len] : null;
-                var sn = ndc is not null ? nsnValue[len..] : nsnValue;
+                var ndc = len > 0 ? nsnValue[0..len] : default;
+                var sn = !ndc.IsEmpty ? nsnValue[len..] : nsnValue;
 
                 foreach (var countryNumber in CountryNumbers)
                 {
-                    if ((ndc is null || countryNumber.NationalDestinationCodeRanges?.Exists(r => r.Contains(ndc)) == true) &&
-                        countryNumber.SubscriberNumberRanges.Exists(r => r.Contains(sn)))
+                    if ((ndc.IsEmpty || countryNumber.NationalDestinationCodeRanges.ContainsAny(ndc)) &&
+                        countryNumber.SubscriberNumberRanges.ContainsAny(sn))
                     {
-                        return (ndc, sn, countryNumber);
+                        return (ndc.IsEmpty ? null : ndc.ToString(), sn.ToString(), countryNumber);
                     }
                 }
             }
@@ -63,9 +63,17 @@ internal class DefaultPhoneNumberParser : PhoneNumberParser
         else
         {
             var sn = nsnValue;
-            var countryNumber = CountryNumbers.Find(cn => cn.SubscriberNumberRanges.Exists(r => r.Contains(sn)));
+            CountryNumber? countryNumber = null;
+            foreach (var candidate in CountryNumbers)
+            {
+                if (candidate.SubscriberNumberRanges.ContainsAny(sn))
+                {
+                    countryNumber = candidate;
+                    break;
+                }
+            }
 
-            return (null, sn, countryNumber);
+            return (null, sn.ToString(), countryNumber);
         }
 
         return (null, null, null);
