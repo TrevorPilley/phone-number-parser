@@ -12,7 +12,7 @@ internal sealed class PhoneNumberParserFactory
 
         return _parserCache.GetOrAdd(
             countryInfo,
-            x =>
+            static x =>
             {
                 if (x == CountryInfo.UnitedKingdom)
                 {
