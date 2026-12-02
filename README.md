@@ -144,30 +144,30 @@ To support parsing specific countries only, and ignore by default any new ones a
 
 ```csharp
 ParseOptions.Default.Countries.Clear():
-ParseOptions.Default.Countries.Add(CountryInfo.X); // repeat per country
+ParseOptions.Default.Countries.Add(CountryInfo.X);  // repeat per country
 ```
 
 Alternatively there are additional country sets which can be allowed (any combination may be used):
 
 ```csharp
 // Add all countries supported by the library by continent:
-ParseOptions.Default.AllowAfricanCountries();
-ParseOptions.Default.AllowAsianCountries();
-ParseOptions.Default.AllowEuropeanCountries();
-ParseOptions.Default.AllowNorthAmericanCountries();
-ParseOptions.Default.AllowOceanianCountries();
-ParseOptions.Default.AllowSouthAmericanCountries();
+ParseOptions.Default.AllowAfricanCountries();       //  8 of 58 countries
+ParseOptions.Default.AllowAsianCountries();         // 10 of 51 countries
+ParseOptions.Default.AllowEuropeanCountries();      // 49 of 50 countries
+ParseOptions.Default.AllowNorthAmericanCountries(); // 27 of 40 countries
+ParseOptions.Default.AllowOceanianCountries();      //  4 of 23 countries
+ParseOptions.Default.AllowSouthAmericanCountries(); //  5 of 14 countries
 
 // Add all countries supported by the library who are members of the same union/alliance:
 ParseOptions.Default.AllowArabLeagueCountries();    // 7 of 22 members
-ParseOptions.Default.AllowEuropeanUnionCountries(); // all 27 member states + 6 territories with special status
+ParseOptions.Default.AllowEuropeanUnionCountries(); // 27 of 27 member states, plus 6 of 32 territories with special status
 ParseOptions.Default.AllowNatoCountries();          // 31 of 32 members (Albania not supported yet)
 ParseOptions.Default.AllowOecdCountries();          // 32 of 38 members
 
 // Add all countries supported by the library using the same numbering plan:
-ParseOptions.Default.AllowFinlandNumberingPlanCountries(); // Finland and Åland Islands
-ParseOptions.Default.AllowNorthAmericanNumberingPlanCountries(); // all 25 countries
-ParseOptions.Default.AllowUnitedKingdomNumberingPlanCountries(); // Countries.Add(CountryInfo.UnitedKingdom) doesn't include Guernsey, Isle of Man and Jersey which also use the same numbering plan.
+ParseOptions.Default.AllowFinlandNumberingPlanCountries();       // Finland and Åland Islands
+ParseOptions.Default.AllowNorthAmericanNumberingPlanCountries(); // 25 of 25 countries
+ParseOptions.Default.AllowUnitedKingdomNumberingPlanCountries(); // United Kingdom, Guernsey, Isle of Man and Jersey which also use the same numbering plan.
 ```
 
 #### Opt-out
