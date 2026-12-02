@@ -9,7 +9,7 @@ public class DefaultPhoneNumberParserTests_TW_MobilePhoneNumber
 
     [Theory]
     [InlineData("0900000000", "9", "00000000")]
-    [InlineData("0999999999", "9", "99999999")]
+    [InlineData("0989999999", "9", "89999999")]
     public void Parse_Known_MobilePhoneNumber(string value, string NationalDestinationCode, string subscriberNumber)
     {
         var parseResult = s_parser.Parse(value);
