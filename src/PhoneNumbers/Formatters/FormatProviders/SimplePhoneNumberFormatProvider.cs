@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Text;
 
 namespace PhoneNumbers.Formatters.FormatProviders;
 
@@ -39,22 +38,38 @@ internal class SimplePhoneNumberFormatProvider : PhoneNumberFormatProvider
             return initialMask;
         }
 
-        var maskBuilder = new StringBuilder(20);
-        maskBuilder.Append(initialMask);
+        var trunkPrefix = phoneNumber.Country.TrunkPrefix;
+        var ndcIsOptional = phoneNumber.NdcIsOptional();
+        var maskLength = initialMask.Length
+            + (trunkPrefix?.Length ?? 0)
+            + (ndcIsOptional ? 2 : 0);
 
-        if (phoneNumber.Country.HasTrunkPrefix)
+        Span<char> mask = stackalloc char[maskLength];
+        var maskPosition = 0;
+
+        if (ndcIsOptional)
         {
-            maskBuilder.Insert(0, phoneNumber.Country.TrunkPrefix);
+            mask[maskPosition++] = Chars.OpenParenthesis;
         }
 
-        if (phoneNumber.NdcIsOptional())
+        if (trunkPrefix is not null)
         {
-            maskBuilder.Insert(0, Chars.OpenParenthesis);
-            maskBuilder.Insert(
-                1 + (phoneNumber.Country.TrunkPrefix?.Length ?? 0) + phoneNumber.NationalDestinationCode!.Length,
-                Chars.CloseParenthesis);
+            foreach (var character in trunkPrefix)
+            {
+                mask[maskPosition++] = character;
+            }
         }
 
-        return maskBuilder.ToString();
+        for (var i = 0; i < initialMask.Length; i++)
+        {
+            if (ndcIsOptional && i == ndcLength)
+            {
+                mask[maskPosition++] = Chars.CloseParenthesis;
+            }
+
+            mask[maskPosition++] = initialMask[i];
+        }
+
+        return mask.ToString();
     }
 }
