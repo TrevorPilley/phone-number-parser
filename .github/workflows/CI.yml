@@ -9,10 +9,11 @@ on:
       - '.vscode/settings.json'
       - '.editorconfig'
       - 'CONTRIBUTING.md'
+      - 'icon.png'
+      - 'LICENSE'
+      - 'nuget.config'
       - 'NuGet.md'
       - 'README.md'
-      - 'build.ps1'
-      - 'build.sh'
       - 'testgen.sh'
     tags-ignore:
       - '*.*.*'
@@ -22,10 +23,12 @@ on:
       - '.vscode/settings.json'
       - '.editorconfig'
       - 'CONTRIBUTING.md'
+      - 'icon.png'
+      - 'LICENSE'
+      - 'nuget.config'
       - 'NuGet.md'
       - 'README.md'
-      - 'build.ps1'
-      - 'build.sh'
+      - 'testgen.sh'
 
 concurrency:
   group: ci-${{ github.ref }}
