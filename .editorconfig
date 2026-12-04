@@ -161,9 +161,6 @@ csharp_space_between_square_brackets = false
 # Analyzers
 dotnet_code_quality.CA1802.api_surface = private, internal
 
-# CA1303: Do not pass literals as localized parameters
-dotnet_diagnostic.CA1303.severity = none
-
 # CA1304: Specify CultureInfo
 dotnet_diagnostic.CA1304.severity = error
 
