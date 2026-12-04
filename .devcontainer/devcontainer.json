@@ -18,7 +18,6 @@
         "editorconfig.editorconfig",
         "ms-dotnettools.csdevkit",
         "ms-dotnettools.csharp",
-        //"projektanker.code-butler",
         "streetsidesoftware.code-spell-checker"
       ]
     }
