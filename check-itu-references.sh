@@ -1,0 +1,40 @@
+#!/bin/sh
+
+set -u
+
+failed=0
+repo_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+references_file=$(mktemp)
+files_file=$(mktemp)
+trap 'rm -f "$references_file" "$files_file"' EXIT HUP INT TERM
+
+printf '| File | Status | URL |\n'
+printf '| --- | --- | --- |\n'
+
+find "$repo_root/src/PhoneNumbers/DataFiles" -type f -print | sort > "$files_file"
+
+while IFS= read -r file; do
+  filename="${file##*/}"
+  grep '^# Reference: https://www\.itu\.int' "$file" |
+    sed 's/^# Reference: //' > "$references_file"
+
+  if [ ! -s "$references_file" ]; then
+    printf '| `%s` | skipped | — |\n' "$filename"
+    continue
+  fi
+
+  while IFS= read -r url; do
+    status=$(curl --location --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 30 --retry 2 "$url") || status=000
+
+    printf '| `%s` | %s | <%s> |\n' "$filename" "$status" "$url"
+
+    if [ "$status" = "404" ] || [ "$status" = "000" ]; then
+      failed=1
+    fi
+  done < "$references_file"
+done < "$files_file"
+
+if [ "$failed" -ne 0 ]; then
+  echo "::error::One or more ITU references returned 404 or could not be retrieved." >&2
+  exit 1
+fi
