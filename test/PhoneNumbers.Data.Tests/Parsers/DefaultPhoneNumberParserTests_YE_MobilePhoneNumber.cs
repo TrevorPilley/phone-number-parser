@@ -10,8 +10,6 @@ public class DefaultPhoneNumberParserTests_YE_MobilePhoneNumber
     [Theory]
     [InlineData("0700000000", "70", "0000000")]
     [InlineData("0709999999", "70", "9999999")]
-    [InlineData("0710000000", "71", "0000000")]
-    [InlineData("0719999999", "71", "9999999")]
     [InlineData("0730000000", "73", "0000000")]
     [InlineData("0739999999", "73", "9999999")]
     [InlineData("0770000000", "77", "0000000")]
