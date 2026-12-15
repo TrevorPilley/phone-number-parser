@@ -1,7 +1,7 @@
-# References:
-# - https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000760002PDFE.pdf
-# - https://likumi.lv/ta/en/en/id/275393
-# - https://en.wikipedia.org/wiki/Telephone_numbers_in_Latvia
+# Reference: https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000760002PDFE.pdf
+# Reference Date: 09/09/2019
+# Reference: https://likumi.lv/ta/en/en/id/275393
+# Reference Date: 30/06/2015
 M|||20000000-29999999|
 G||Jelgava District|63000000-63099999|
 G||Tukums District|63100000-63199999|
