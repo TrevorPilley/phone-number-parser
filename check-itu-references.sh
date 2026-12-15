@@ -6,7 +6,8 @@ failed=0
 repo_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 references_file=$(mktemp)
 files_file=$(mktemp)
-trap 'rm -f "$references_file" "$files_file"' EXIT HUP INT TERM
+not_found_file=$(mktemp)
+trap 'rm -f "$references_file" "$files_file" "$not_found_file"' EXIT HUP INT TERM
 
 printf '| File | Status | URL |\n'
 printf '| --- | --- | --- |\n'
@@ -28,11 +29,21 @@ while IFS= read -r file; do
 
     printf '| `%s` | %s | <%s> |\n' "$filename" "$status" "$url"
 
-    if [ "$status" = "404" ] || [ "$status" = "000" ]; then
+    if [ "$status" = "404" ]; then
+      printf '| `%s` | %s | <%s> |\n' "$filename" "$status" "$url" >> "$not_found_file"
+      failed=1
+    elif [ "$status" = "000" ]; then
       failed=1
     fi
   done < "$references_file"
 done < "$files_file"
+
+if [ -s "$not_found_file" ]; then
+  printf '\n404 results\n\n'
+  printf '| File | Status | URL |\n'
+  printf '| --- | --- | --- |\n'
+  cat "$not_found_file"
+fi
 
 if [ "$failed" -ne 0 ]; then
   echo "::error::One or more ITU references returned 404 or could not be retrieved." >&2
