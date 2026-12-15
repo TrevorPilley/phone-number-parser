@@ -181,12 +181,18 @@ public class DefaultPhoneNumberParserTests_MT_NonGeographicPhoneNumber
     }
 
     [Theory]
-    [InlineData("4000100000", "4000100000")]
-    [InlineData("4002599999", "4002599999")]
+    [InlineData("4000000000", "4000000000")]
+    [InlineData("4005499999", "4005499999")]
+    [InlineData("4006000000", "4006000000")]
+    [InlineData("4006999999", "4006999999")]
     [InlineData("4007900000", "4007900000")]
     [InlineData("4007999999", "4007999999")]
+    [InlineData("4008000000", "4008000000")]
+    [InlineData("4008999999", "4008999999")]
     [InlineData("4009900000", "4009900000")]
     [InlineData("4009999999", "4009999999")]
+    [InlineData("4010000000", "4010000000")]
+    [InlineData("4011999999", "4011999999")]
     public void Parse_Known_NonGeographicPhoneNumber_MachineToMachine(string value, string subscriberNumber)
     {
         var parseResult = s_parser.Parse(value);
