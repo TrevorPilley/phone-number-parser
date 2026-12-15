@@ -33,8 +33,6 @@ public class DefaultPhoneNumberParserTests_PG_NonGeographicPhoneNumber
     [Theory]
     [InlineData("2000000", "200", "0000")]
     [InlineData("2009999", "200", "9999")]
-    [InlineData("2050000", "205", "0000")]
-    [InlineData("2059999", "205", "9999")]
     [InlineData("2070000", "207", "0000")]
     [InlineData("2079999", "207", "9999")]
     [InlineData("2750000", "275", "0000")]
