@@ -1,5 +1,5 @@
-# Reference: https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000B70005PDFE.pdf
-# Reference Date: 06/12/2021
+# Reference: https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000B70006PDFE.pdf
+# Reference Date: 26/07/2026
 # Reference: https://www.cst.gov.sa/-/media/4EF6D881C20A4A798B14CAB586CA6145.pdf?cachebust=1787923717716
 # Reference Date: 08/02/2024
 G|11|Area 1 (Riyadh, Kharj)|2000000-8999999|
