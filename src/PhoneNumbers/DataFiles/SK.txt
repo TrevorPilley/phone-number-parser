@@ -1,5 +1,5 @@
-# Resource: https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000BD0003PDFE.pdf
-# Resource Date: 03/05/2023
+# Reference: https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000BD0003PDFE.pdf
+# Reference Date: 03/05/2023
 G|2|Bratislava|00000000-99999999|
 G|31|Dunajská Streda|0000000-9999999|
 G|32|Trenčín|0000000-9999999|
