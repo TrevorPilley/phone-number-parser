@@ -1,9 +1,9 @@
-# Resource: https://reports.nanpa.com/public/npa_report.csv
+# Reference: https://reports.nanpa.com/public/npa_report.csv
 # Reference Date: 23/09/2026 (dated CSV)
-# Resource: https://secure.nanpa.com/public-report/npa/non-geographic-use
-# Resource: https://cnac.ca/canadian_dial_plan/Canadian_Dial_Plan_Table.pdf
-# Resource Date: 30/06/2023
-# Resource: https://cnac.ca/data/ServiceAccessCode_600.htm
+# Reference: https://secure.nanpa.com/public-report/npa/non-geographic-use
+# Reference: https://cnac.ca/canadian_dial_plan/Canadian_Dial_Plan_Table.pdf
+# Reference Date: 30/06/2023
+# Reference: https://cnac.ca/data/ServiceAccessCode_600.htm
 G|204,431,584|Manitoba|2000000-2109999,2120000-3109999,3120000-4109999,4120000-5109999,5120000-6109999,6120000-7109999,7120000-8109999,8120000-9109999,9120000-9999999|N
 G|226,249,289,343,365,382,416,437,519,548,613,647,683,705,742,753,807,905,942|Ontario|2000000-2109999,2120000-3109999,3120000-4109999,4120000-5109999,5120000-6109999,6120000-7109999,7120000-8109999,8120000-9109999,9120000-9999999|N
 G|236,250,257,604,672,778|British Columbia|2000000-2109999,2120000-3109999,3120000-4109999,4120000-5109999,5120000-6109999,6120000-7109999,7120000-8109999,8120000-9109999,9120000-9999999|N
