@@ -1,0 +1,26 @@
+# Reference: https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000CD0004PDFE.pdf
+# Reference Date: 08/05/2024
+G|10,16,18-29|Bangkok and vicinity: Nonthaburi, Pathum Thani and Samut Prakarn|000000-999999|
+G|32|Ratchaburi, Phetchaburi and Prachuap Khirikhan|000000-999999|
+G|33|Chacheongsao, Rayong and Chon Buri|000000-999999|
+G|34|Nakhon Pathom, Samut Sakhon, Kanchanaburi and Samut Songkhram|000000-999999|
+G|35|Pranakhon Sri Ayutthaya, Suphan Buri and Ang Thong|000000-999999|
+G|36|Saraburi, Lopburi and Singburi|000000-999999|
+G|37|Prachin Buri, Sa Kaeo and Nakhon Nayok|000000-999999|
+G|38|Chacheongsao, Rayong and Chon Buri|000000-999999|
+G|39|Chanthaburi and Trat|000000-999999|
+G|42|Udon Thani, Bueng Kan, Nhongbua Lamphu, Nong Khai, Nakhon Phanom, Mukdahan, Sakon Nakhon and Loei|000000-999999|
+G|43|Khon Kean, Roi Et, Maha Sarakham and Kalasin|000000-999999|
+G|44|Nakhon Ratchasima, Surin, Buriram and Chaiyaphum|000000-999999|
+G|45|Ubon Ratchathani, Amnat Charoen, Srisaket and Yasothon|000000-999999|
+G|52-53|Chiang Mai, Lamphun, Mae Hong Son and Chiang Rai|000000-999999|
+G|54|Lampang, Phayao, Phrae and Nan|000000-999999|
+G|55|Phitsanulok, Uttaradit, Tak, Sukhothai and Kamphaeng Phe|000000-999999|
+G|56|Nakhon Sawan, Uthai Thani, Phichit Chainat and Phetchabun|000000-999999|
+N|60||000000-999999|
+G|73|Yala, Pattani and Narathiwat|000000-999999|
+G|74|Songkla, Phattalung and Satun|000000-999999|
+G|75|Trang, Nakhon Sri Thammarat and Krabi|000000-999999|
+G|76|Phuket and Phang-nga|000000-999999|
+G|77|Surat Thani, Chumpon and Ranong|000000-999999|
+M|80-99||0000000-9999999|

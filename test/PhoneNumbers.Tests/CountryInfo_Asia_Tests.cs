@@ -221,6 +221,33 @@ public class CountryInfo_Asia_Tests
     }
 
     [Fact]
+    public void CountryInfo_Thailand()
+    {
+        Assert.Same(CountryInfo.Thailand, CountryInfo.Thailand);
+
+        var countryInfo = CountryInfo.Thailand;
+
+        Assert.False(countryInfo.AllowsLocalGeographicDialling);
+        Assert.Equal("66", countryInfo.CallingCode);
+        Assert.Equal(CountryInfo.Asia, countryInfo.Continent);
+        Assert.IsType<ComplexPhoneNumberFormatProvider>(countryInfo.FormatProvider);
+        Assert.Equal("Kingdom of Thailand", countryInfo.FullName);
+        Assert.Equal(CountryInfo.ItuInternationalCallPrefix, countryInfo.InternationalCallPrefix);
+        Assert.Empty(countryInfo.InternationalCallPrefixes);
+        Assert.False(countryInfo.IsArabLeagueMember);
+        Assert.False(countryInfo.IsEuropeanUnionMember);
+        Assert.False(countryInfo.IsNatoMember);
+        Assert.Equal("TH", countryInfo.Iso3166Alpha2Code);
+        Assert.Equal("THA", countryInfo.Iso3166Alpha3Code);
+        Assert.False(countryInfo.IsOecdMember);
+        Assert.Equal("Thailand", countryInfo.Name);
+        Assert.Equal([2, 1], countryInfo.NdcLengths);
+        Assert.Equal([8, 9], countryInfo.NsnLengths);
+        Assert.False(countryInfo.SharesCallingCode);
+        Assert.Equal("0", countryInfo.TrunkPrefix);
+    }
+
+    [Fact]
     public void CountryInfo_Turkiye()
     {
         Assert.Same(CountryInfo.Turkiye, CountryInfo.Turkiye);

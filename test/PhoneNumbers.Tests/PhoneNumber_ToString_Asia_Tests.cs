@@ -67,6 +67,14 @@ public class PhoneNumber_ToString_Asia_Tests
         Assert.Equal(expected, PhoneNumber.Parse(input).ToString(format));
 
     [Theory]
+    [InlineData("+6626708888", "E.123", "+66 26 708 888")]
+    [InlineData("+6626708888", "N", "026 708 888")]
+    [InlineData("+6626708888", "RFC3966", "tel:+66-26-708-888")]
+    [InlineData("+6626708888", "U", "026708888")]
+    public void Thailand_Numbers(string input, string format, string expected) =>
+        Assert.Equal(expected, PhoneNumber.Parse(input).ToString(format));
+
+    [Theory]
     [InlineData("+904441234", "E.123", "+90 444 12 34")]
     [InlineData("+903122947200", "E.123", "+90 312 294 72 00")]
     [InlineData("+904441234", "N", "(0444) 12 34")]
