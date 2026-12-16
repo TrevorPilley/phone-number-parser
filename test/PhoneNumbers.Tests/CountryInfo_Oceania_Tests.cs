@@ -16,10 +16,10 @@ public class CountryInfo_Oceania_Tests
         Assert.Equal(CountryInfo.Oceania, countryInfo.Continent);
         Assert.IsType<NanpPhoneNumberFormatProvider>(countryInfo.FormatProvider);
         Assert.Equal("American Samoa", countryInfo.FullName);
-        Assert.False(countryInfo.IsEuropeanUnionMember);
         Assert.Equal(CountryInfo.NanpInternationalCallPrefix, countryInfo.InternationalCallPrefix);
         Assert.Empty(countryInfo.InternationalCallPrefixes);
         Assert.False(countryInfo.IsArabLeagueMember);
+        Assert.False(countryInfo.IsEuropeanUnionMember);
         Assert.False(countryInfo.IsNatoMember);
         Assert.Equal("AS", countryInfo.Iso3166Alpha2Code);
         Assert.Equal("ASM", countryInfo.Iso3166Alpha3Code);
@@ -44,8 +44,8 @@ public class CountryInfo_Oceania_Tests
         Assert.IsType<AUPhoneNumberFormatProvider>(countryInfo.FormatProvider);
         Assert.Equal("Commonwealth of Australia", countryInfo.FullName);
         Assert.Equal("0011", countryInfo.InternationalCallPrefix);
-        Assert.False(countryInfo.IsArabLeagueMember);
         Assert.Empty(countryInfo.InternationalCallPrefixes);
+        Assert.False(countryInfo.IsArabLeagueMember);
         Assert.False(countryInfo.IsEuropeanUnionMember);
         Assert.False(countryInfo.IsNatoMember);
         Assert.Equal("AU", countryInfo.Iso3166Alpha2Code);
