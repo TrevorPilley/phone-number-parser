@@ -19,7 +19,7 @@ public class DefaultPhoneNumberParserTests_HK_MobilePhoneNumber
     [InlineData("42200000", "42200000")]
     [InlineData("42999999", "42999999")]
     [InlineData("43300000", "43300000")]
-    [InlineData("44909999", "44909999")]
+    [InlineData("44999999", "44999999")]
     [InlineData("45100000", "45100000")]
     [InlineData("47999999", "47999999")]
     [InlineData("48100000", "48100000")]
