@@ -117,6 +117,24 @@ public partial class CountryInfo
     };
 
     /// <summary>
+    /// Gets the <see cref="CountryInfo"/> for Taiwan.
+    /// </summary>
+    public static CountryInfo Taiwan { get; } = new()
+    {
+        AllowsLocalGeographicDialling = true,
+        CallingCode = "886",
+        Continent = Asia,
+        FullName = "Republic of China",
+        InternationalCallPrefix = "00x", // Standard prefix for default carrier, but carrier dependent (typically 002, 005, 006, 007, 009).
+        Iso3166Alpha2Code = "TW",
+        Iso3166Alpha3Code = "TWN",
+        Name = "Taiwan",
+        NdcLengths = s_ndc_3_2_1,
+        NsnLengths = s_nsn_8_9,
+        TrunkPrefix = "0",
+    };
+
+    /// <summary>
     /// Gets the <see cref="CountryInfo"/> for Türkiye.
     /// </summary>
     public static CountryInfo Turkiye { get; } = new()

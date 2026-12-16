@@ -152,7 +152,7 @@ Alternatively there are additional country sets which can be allowed (any combin
 ```csharp
 // Add all countries supported by the library by continent:
 ParseOptions.Default.AllowAfricanCountries();       //  8 of 58 countries
-ParseOptions.Default.AllowAsianCountries();         // 10 of 51 countries
+ParseOptions.Default.AllowAsianCountries();         // 11 of 51 countries
 ParseOptions.Default.AllowEuropeanCountries();      // 49 of 50 countries
 ParseOptions.Default.AllowNorthAmericanCountries(); // 27 of 40 countries
 ParseOptions.Default.AllowOceanianCountries();      //  4 of 23 countries
@@ -235,6 +235,7 @@ The library currently supports parsing phone numbers for the following countries
 | Qatar                | QA            | 974          |              |            | Yes    |                    |                      | Yes            | Yes                            | Yes                               |                                  | Yes                  |
 | Saudi Arabia         | SA            | 966          | 0            | Yes        | Yes    |                    |                      | Yes            | Yes                            | Yes                               | Yes                              | Yes                  |
 | Singapore            | SG            | 65           |              |            | Yes    |                    |                      | Yes            | Yes                            | Yes                               |                                  |                      |
+| Taiwan               | TW            | 886          | 0            | Yes        | Yes    |                    |                      | Yes            | Yes                            | Yes                               |                                  |                      |
 | Türkiye              | TR            | 90           | 0            | Yes        | Yes    |                    | Yes                  | Yes            | Yes                            | Yes                               |                                  |                      |
 | United Arab Emirates | AE            | 971          | 0            | Yes        | Yes    |                    |                      | Yes            | Yes                            | Yes                               | Yes                              |                      |
 | Yemen                | YE            | 967          | 0            | Yes        | Yes    |                    |                      |                |                                |                                   |                                  |                      |
