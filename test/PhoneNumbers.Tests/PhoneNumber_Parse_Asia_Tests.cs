@@ -67,6 +67,14 @@ public class PhoneNumber_Parse_Asia_Tests
     }
 
     [Fact]
+    public void Parse_Value_For_Thailand_CallingCode()
+    {
+        var phoneNumber = PhoneNumber.Parse("+6626708888");
+        Assert.NotNull(phoneNumber);
+        Assert.Equal(CountryInfo.Thailand, phoneNumber.Country);
+    }
+
+    [Fact]
     public void Parse_Value_For_Turkiye_CallingCode()
     {
         var phoneNumber = PhoneNumber.Parse("+903122947200");

@@ -135,6 +135,22 @@ public partial class CountryInfo
     };
 
     /// <summary>
+    /// Gets the <see cref="CountryInfo"/> for Thailand.
+    /// </summary>
+    public static CountryInfo Thailand { get; } = new()
+    {
+        CallingCode = "66",
+        Continent = Asia,
+        FullName = "Kingdom of Thailand",
+        Iso3166Alpha2Code = "TH",
+        Iso3166Alpha3Code = "THA",
+        Name = "Thailand",
+        NdcLengths = s_ndc_2_1,
+        NsnLengths = s_nsn_8_9,
+        TrunkPrefix = "0",
+    };
+
+    /// <summary>
     /// Gets the <see cref="CountryInfo"/> for Türkiye.
     /// </summary>
     public static CountryInfo Turkiye { get; } = new()
