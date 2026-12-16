@@ -16,14 +16,10 @@ public class DefaultPhoneNumberParserTests_IS_NonGeographicPhoneNumber
     [InlineData("7579999", "7579999")]
     [InlineData("8010000", "8010000")]
     [InlineData("8099999", "8099999")]
-    [InlineData("8780000", "8780000")]
-    [InlineData("8809999", "8809999")]
+    [InlineData("8720000", "8720000")]
+    [InlineData("8729999", "8729999")]
     [InlineData("9090000", "9090000")]
     [InlineData("9099999", "9099999")]
-    [InlineData("9540000", "9540000")]
-    [InlineData("9549999", "9549999")]
-    [InlineData("9580000", "9580000")]
-    [InlineData("9589999", "9589999")]
     public void Parse_Known_NonGeographicPhoneNumber(string value, string subscriberNumber)
     {
         var parseResult = s_parser.Parse(value);
@@ -68,6 +64,8 @@ public class DefaultPhoneNumberParserTests_IS_NonGeographicPhoneNumber
     }
 
     [Theory]
+    [InlineData("350000000", "350000000")]
+    [InlineData("350999999", "350999999")]
     [InlineData("352000000", "352000000")]
     [InlineData("352999999", "352999999")]
     public void Parse_Known_NonGeographicPhoneNumber_MachineToMachine(string value, string subscriberNumber)
