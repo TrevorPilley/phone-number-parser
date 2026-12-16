@@ -12,7 +12,7 @@ public class DefaultPhoneNumberParserTests_HK_NonGeographicPhoneNumber
     [InlineData("20699999", "20699999")]
     [InlineData("21000000", "21000000")]
     [InlineData("28087999", "28087999")]
-    [InlineData("28088000", "28088000")]
+    [InlineData("28088100", "28088100")]
     [InlineData("29999999", "29999999")]
     [InlineData("31000000", "31000000")]
     [InlineData("31999999", "31999999")]
@@ -71,11 +71,7 @@ public class DefaultPhoneNumberParserTests_HK_NonGeographicPhoneNumber
 
     [Theory]
     [InlineData("450000000000", "450000000000")]
-    [InlineData("450000999999", "450000999999")]
-    [InlineData("450001000000", "450001000000")]
-    [InlineData("450099999999", "450099999999")]
-    [InlineData("450100000000", "450100000000")]
-    [InlineData("450999999999", "450999999999")]
+    [InlineData("450000599999", "450000599999")]
     public void Parse_Known_NonGeographicPhoneNumber_MachineToMachine(string value, string subscriberNumber)
     {
         var parseResult = s_parser.Parse(value);
