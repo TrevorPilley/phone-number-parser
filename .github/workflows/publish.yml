@@ -19,6 +19,9 @@ on:
     tags:
      - '*.*.*'
 
+permissions:
+  contents: read
+
 concurrency:
   group: publish-${{ github.ref }}
   cancel-in-progress: true
