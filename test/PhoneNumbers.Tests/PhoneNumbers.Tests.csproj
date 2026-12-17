@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>PhoneNumbers.Tests</AssemblyName>
     <RootNamespace>PhoneNumbers.Tests</RootNamespace>
-    <TargetFrameworks>net11.0;net10.0;net481;net462</TargetFrameworks>
+    <TargetFrameworks>net11.0;net10.0;net48;net472</TargetFrameworks>
     <LangVersion>15.0</LangVersion>
     <IsPackable>false</IsPackable>
     <SignAssembly>true</SignAssembly>

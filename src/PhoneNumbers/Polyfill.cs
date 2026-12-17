@@ -2,7 +2,7 @@
 #pragma warning disable IDE0130 // Namespace does not match folder structure
 namespace System.Diagnostics.CodeAnalysis
 {
-    #if NETSTANDARD2_0
+    #if NETFRAMEWORK
 
     /// <summary>Specifies that when a method returns <see cref="ReturnValue"/>, the parameter will not be null even if the corresponding type allows it.</summary>
     /// <remarks>https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Diagnostics/CodeAnalysis/NullableAttributes.cs</remarks>
@@ -23,12 +23,12 @@ namespace System.Diagnostics.CodeAnalysis
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Parameter | AttributeTargets.Property | AttributeTargets.ReturnValue, Inherited = false)]
     internal sealed class NotNullAttribute : Attribute { }
 
-    #endif //NETSTANDARD2_0
+    #endif //NETFRAMEWORK
 }
 
 namespace System.Runtime.CompilerServices
 {
-    #if NETSTANDARD
+    #if NETFRAMEWORK || NETSTANDARD2_1
 
     [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false, Inherited = false)]
     internal sealed class CallerArgumentExpressionAttribute : Attribute
@@ -41,25 +41,19 @@ namespace System.Runtime.CompilerServices
         public string ParameterName { get; }
     }
 
-    # endif //NETSTANDARD
-
-    #if !NET5_0_OR_GREATER
-
     /// <summary>
     /// Reserved to be used by the compiler for tracking metadata.
     /// This class should not be used by developers in source code.
     /// </summary>
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-    internal static class IsExternalInit
-    {
-    }
+    internal static class IsExternalInit { }
 
-    #endif //!NET5_0_OR_GREATER
+    #endif //NETFRAMEWORK || NETSTANDARD2_1
 
     #if !NET7_0_OR_GREATER
 
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct | AttributeTargets.Field | AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
-    internal sealed class RequiredMemberAttribute : Attribute {}
+    internal sealed class RequiredMemberAttribute : Attribute { }
 
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = false)]
     internal sealed class CompilerFeatureRequiredAttribute : Attribute
@@ -104,7 +98,7 @@ namespace System.Runtime.CompilerServices
         }
     }
 
-    #endif // !NET11_0_OR_GREATER
+    #endif //!NET11_0_OR_GREATER
 }
 
 namespace PhoneNumbers
@@ -134,7 +128,7 @@ namespace PhoneNumbers
 
         #endif //!NET8_0_OR_GREATER
 
-        #if NETSTANDARD2_0
+        #if NETFRAMEWORK || NETSTANDARD2_1
 
         internal static int IndexOf(this string target, char value, System.StringComparison comparisonType) =>
             target.IndexOf(value.ToString(), comparisonType);
@@ -142,17 +136,13 @@ namespace PhoneNumbers
         internal static HashSet<TSource> ToHashSet<TSource>(this IEnumerable<TSource> source) =>
             new HashSet<TSource>(source);
 
-        #endif //NETSTANDARD2_0
-
-        #if NETSTANDARD2_0_OR_GREATER
-
         extension(System.Int64 target)
         {
             internal static long Parse(ReadOnlySpan<char> value, IFormatProvider? provider) =>
                 long.Parse(value.ToString(), System.Globalization.NumberStyles.Integer, provider);
         }
 
-        #endif //NETSTANDARD2_0_OR_GREATER
+        #endif //NETFRAMEWORK || NETSTANDARD2_1
 
         #if !NET7_0_OR_GREATER
 
