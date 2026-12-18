@@ -6,13 +6,12 @@ public class MobilePhoneNumberTests
     public void Constructor_Sets_Properties_Pager()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new MobilePhoneNumber(PhoneNumberHint.Pager)
-        {
-            Country = countryInfo,
-            NationalDestinationCode = "7654",
-            NationalSignificantNumber = "7654112233",
-            SubscriberNumber = "112233",
-        };
+        var phoneNumber = new MobilePhoneNumber(
+            PhoneNumberHint.Pager,
+            countryInfo,
+            "7654",
+            "7654112233",
+            "112233");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.True(phoneNumber.IsPager);
@@ -26,13 +25,12 @@ public class MobilePhoneNumberTests
     public void Constructor_Sets_Properties_Virtual()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new MobilePhoneNumber(PhoneNumberHint.Virtual)
-        {
-            Country = countryInfo,
-            NationalDestinationCode = "7654",
-            NationalSignificantNumber = "7654112233",
-            SubscriberNumber = "112233",
-        };
+        var phoneNumber = new MobilePhoneNumber(
+            PhoneNumberHint.Virtual,
+            countryInfo,
+            "7654",
+            "7654112233",
+            "112233");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.False(phoneNumber.IsPager);
@@ -159,13 +157,12 @@ public class MobilePhoneNumberTests
         Assert.True(phoneNumber1 != phoneNumber4);
 
         // change country
-        var phoneNumber5 = new MobilePhoneNumber(PhoneNumberHint.None)
-        {
-            Country = CountryInfo.France,
-            NationalDestinationCode = phoneNumber1.NationalDestinationCode,
-            NationalSignificantNumber = phoneNumber1.NationalSignificantNumber,
-            SubscriberNumber = phoneNumber1.SubscriberNumber,
-        };
+        var phoneNumber5 = new MobilePhoneNumber(
+            PhoneNumberHint.None,
+            CountryInfo.France,
+            phoneNumber1.NationalDestinationCode,
+            phoneNumber1.NationalSignificantNumber,
+            phoneNumber1.SubscriberNumber);
 
         Assert.NotEqual(phoneNumber1, phoneNumber5);
         Assert.False(phoneNumber1.Equals(phoneNumber5));

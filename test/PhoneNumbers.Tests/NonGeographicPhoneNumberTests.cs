@@ -6,13 +6,12 @@ public class NonGeographicPhoneNumberTests
     public void Constructor_Sets_Properties_Freephone()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new NonGeographicPhoneNumber(PhoneNumberHint.Freephone)
-        {
-            Country = countryInfo,
-            NationalDestinationCode = "12345",
-            NationalSignificantNumber = "12345667788",
-            SubscriberNumber = "667788",
-        };
+        var phoneNumber = new NonGeographicPhoneNumber(
+            PhoneNumberHint.Freephone,
+            countryInfo,
+            "12345",
+            "12345667788",
+            "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.True(phoneNumber.IsFreephone);
@@ -29,13 +28,12 @@ public class NonGeographicPhoneNumberTests
     public void Constructor_Sets_Properties_MachineToMachine()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new NonGeographicPhoneNumber(PhoneNumberHint.MachineToMachine)
-        {
-            Country = countryInfo,
-            NationalDestinationCode = "12345",
-            NationalSignificantNumber = "12345667788",
-            SubscriberNumber = "667788",
-        };
+        var phoneNumber = new NonGeographicPhoneNumber(
+            PhoneNumberHint.MachineToMachine,
+            countryInfo,
+            "12345",
+            "12345667788",
+            "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.False(phoneNumber.IsFreephone);
@@ -52,13 +50,12 @@ public class NonGeographicPhoneNumberTests
     public void Constructor_Sets_Properties_PremiumRate()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new NonGeographicPhoneNumber(PhoneNumberHint.PremiumRate)
-        {
-            Country = countryInfo,
-            NationalDestinationCode = "12345",
-            NationalSignificantNumber = "12345667788",
-            SubscriberNumber = "667788",
-        };
+        var phoneNumber = new NonGeographicPhoneNumber(
+            PhoneNumberHint.PremiumRate,
+            countryInfo,
+            "12345",
+            "12345667788",
+            "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.False(phoneNumber.IsFreephone);
@@ -75,13 +72,12 @@ public class NonGeographicPhoneNumberTests
     public void Constructor_Sets_Properties_SharedCost()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new NonGeographicPhoneNumber(PhoneNumberHint.SharedCost)
-        {
-            Country = countryInfo,
-            NationalDestinationCode = "12345",
-            NationalSignificantNumber = "12345667788",
-            SubscriberNumber = "667788",
-        };
+        var phoneNumber = new NonGeographicPhoneNumber(
+            PhoneNumberHint.SharedCost,
+            countryInfo,
+            "12345",
+            "12345667788",
+            "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.False(phoneNumber.IsFreephone);
@@ -211,13 +207,12 @@ public class NonGeographicPhoneNumberTests
         Assert.True(phoneNumber1 != phoneNumber4);
 
         // change country
-        var phoneNumber5 = new NonGeographicPhoneNumber(PhoneNumberHint.None)
-        {
-            Country = CountryInfo.France,
-            NationalDestinationCode = phoneNumber1.NationalDestinationCode,
-            NationalSignificantNumber = phoneNumber1.NationalSignificantNumber,
-            SubscriberNumber = phoneNumber1.SubscriberNumber,
-        };
+        var phoneNumber5 = new NonGeographicPhoneNumber(
+            PhoneNumberHint.None,
+            CountryInfo.France,
+            phoneNumber1.NationalDestinationCode,
+            phoneNumber1.NationalSignificantNumber,
+            phoneNumber1.SubscriberNumber);
 
         Assert.NotEqual(phoneNumber1, phoneNumber5);
         Assert.False(phoneNumber1.Equals(phoneNumber5));

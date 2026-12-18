@@ -6,14 +6,13 @@ public class GeographicPhoneNumberTests
     public void Constructor_Sets_Properties_NationalDiallingOnly()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new GeographicPhoneNumber(PhoneNumberHint.NationalDiallingOnly)
-        {
-            Country = countryInfo,
-            GeographicArea = "N/A",
-            NationalDestinationCode = "12345",
-            NationalSignificantNumber = "12345667788",
-            SubscriberNumber = "667788",
-        };
+        var phoneNumber = new GeographicPhoneNumber(
+            PhoneNumberHint.NationalDiallingOnly,
+            countryInfo,
+            "N/A",
+            "12345",
+            "12345667788",
+            "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.Equal("N/A", phoneNumber.GeographicArea);
@@ -29,14 +28,13 @@ public class GeographicPhoneNumberTests
     public void Constructor_Sets_Properties_With_NationalDestinationCode()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new GeographicPhoneNumber(PhoneNumberHint.None)
-        {
-            Country = countryInfo,
-            GeographicArea = "N/A",
-            NationalDestinationCode = "12345",
-            NationalSignificantNumber = "12345667788",
-            SubscriberNumber = "667788",
-        };
+        var phoneNumber = new GeographicPhoneNumber(
+            PhoneNumberHint.None,
+            countryInfo,
+            "N/A",
+            "12345",
+            "12345667788",
+            "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.Equal("N/A", phoneNumber.GeographicArea);
@@ -52,14 +50,13 @@ public class GeographicPhoneNumberTests
     public void Constructor_Sets_Properties_Without_NationalDestinationCode()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
-        var phoneNumber = new GeographicPhoneNumber(PhoneNumberHint.None)
-        {
-            Country = countryInfo,
-            GeographicArea = "N/A",
-            NationalDestinationCode = null,
-            NationalSignificantNumber = "12345667788",
-            SubscriberNumber = "667788",
-        };
+        var phoneNumber = new GeographicPhoneNumber(
+            PhoneNumberHint.None,
+            countryInfo,
+            "N/A",
+            null,
+            "12345667788",
+            "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
         Assert.Equal("N/A", phoneNumber.GeographicArea);
@@ -188,14 +185,13 @@ public class GeographicPhoneNumberTests
         Assert.True(phoneNumber1 != phoneNumber4);
 
         // change country
-        var phoneNumber5 = new GeographicPhoneNumber(PhoneNumberHint.None)
-        {
-            Country = CountryInfo.France,
-            GeographicArea = phoneNumber1.GeographicArea,
-            NationalDestinationCode = phoneNumber1.NationalDestinationCode,
-            NationalSignificantNumber = phoneNumber1.NationalSignificantNumber,
-            SubscriberNumber = phoneNumber1.SubscriberNumber,
-        };
+        var phoneNumber5 = new GeographicPhoneNumber(
+            PhoneNumberHint.None,
+            CountryInfo.France,
+            phoneNumber1.GeographicArea,
+            phoneNumber1.NationalDestinationCode,
+            phoneNumber1.NationalSignificantNumber,
+            phoneNumber1.SubscriberNumber);
 
         Assert.NotEqual(phoneNumber1, phoneNumber5);
         Assert.False(phoneNumber1.Equals(phoneNumber5));

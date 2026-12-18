@@ -6,13 +6,34 @@ namespace PhoneNumbers;
 /// <summary>
 /// The base class representing a <see cref="PhoneNumber"/>.
 /// </summary>
-/// <param name="phoneNumberHint">The <see cref="PhoneNumberHint"/> for the phone number.</param>
-public closed class PhoneNumber(PhoneNumberHint phoneNumberHint)
+public closed class PhoneNumber
 {
+    /// <summary>
+    /// Initialises a new instance of the <see cref="PhoneNumber"/> class.
+    /// </summary>
+    /// <param name="phoneNumberHint">The <see cref="PhoneNumberHint"/> for the phone number.</param>
+    /// <param name="country">The country the phone number belongs to.</param>
+    /// <param name="nationalDestinationCode">The national destination code, if present.</param>
+    /// <param name="nationalSignificantNumber">The national significant number.</param>
+    /// <param name="subscriberNumber">The subscriber number.</param>
+    private protected PhoneNumber(
+        PhoneNumberHint phoneNumberHint,
+        CountryInfo country,
+        string? nationalDestinationCode,
+        string nationalSignificantNumber,
+        string subscriberNumber)
+    {
+        Country = country;
+        NationalDestinationCode = nationalDestinationCode;
+        NationalSignificantNumber = nationalSignificantNumber;
+        SubscriberNumber = subscriberNumber;
+        Hint = phoneNumberHint;
+    }
+
     /// <summary>
     /// Gets the <see cref="CountryInfo"/> for the phone number.
     /// </summary>
-    public required CountryInfo Country { get; init; }
+    public CountryInfo Country { get; }
 
     /// <summary>
     /// Gets a value indicating whether the phone number has a national destination code.
@@ -29,24 +50,24 @@ public closed class PhoneNumber(PhoneNumberHint phoneNumberHint)
     /// Gets the national destination code of the phone number.
     /// </summary>
     /// <remarks>May also be referred to as area code or mobile network code.</remarks>
-    public string? NationalDestinationCode { get; init; }
+    public string? NationalDestinationCode { get; }
 
     /// <summary>
     /// Gets the national significant number of the phone number.
     /// </summary>
     /// <remarks>Typically this is the number excluding the country code or trunk prefix.</remarks>
-    public required string NationalSignificantNumber { get; init; }
+    public string NationalSignificantNumber { get; }
 
     /// <summary>
     /// Gets the subscriber number of the phone number.
     /// </summary>
     /// <remarks>May also be referred to as local number.</remarks>
-    public required string SubscriberNumber { get; init; }
+    public string SubscriberNumber { get; }
 
     /// <summary>
     /// Gets the <see cref="PhoneNumberHint"/>.
     /// </summary>
-    protected PhoneNumberHint Hint { get; } = phoneNumberHint;
+    protected PhoneNumberHint Hint { get; }
 
     /// <summary>
     /// Parses the specified phone number value into a <see cref="PhoneNumber"/> instance based upon its calling code.

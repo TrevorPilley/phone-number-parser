@@ -33,14 +33,13 @@ internal static class TestHelper
         string sn,
         bool allowsLocalGeographicDialling = false,
         PhoneNumberHint phoneNumberHint = PhoneNumberHint.None) =>
-        new(phoneNumberHint)
-        {
-            Country = CreateCountryInfo(trunkPrefix: trunkPrefix, ndcLengths: ndc is not null ? [ndc.Length] : [], allowsLocalGeographicDialling: allowsLocalGeographicDialling),
-            GeographicArea = "AreaName",
-            NationalDestinationCode = ndc,
-            NationalSignificantNumber = $"{ndc}{sn}",
-            SubscriberNumber = sn,
-        };
+        new(
+            phoneNumberHint,
+            CreateCountryInfo(trunkPrefix: trunkPrefix, ndcLengths: ndc is not null ? [ndc.Length] : [], allowsLocalGeographicDialling: allowsLocalGeographicDialling),
+            "AreaName",
+            ndc,
+            $"{ndc}{sn}",
+            sn);
 
     internal static MobilePhoneNumber CreateMobilePhoneNumber(
         string trunkPrefix,
@@ -48,13 +47,12 @@ internal static class TestHelper
         string sn,
         bool allowsLocalGeographicDialling = false,
         PhoneNumberHint phoneNumberHint = PhoneNumberHint.None) =>
-        new(phoneNumberHint)
-        {
-            Country = CreateCountryInfo(trunkPrefix: trunkPrefix, ndcLengths: ndc is not null ? [ndc.Length] : [], allowsLocalGeographicDialling: allowsLocalGeographicDialling),
-            NationalDestinationCode = ndc,
-            NationalSignificantNumber = $"{ndc}{sn}",
-            SubscriberNumber = sn,
-        };
+        new(
+            phoneNumberHint,
+            CreateCountryInfo(trunkPrefix: trunkPrefix, ndcLengths: ndc is not null ? [ndc.Length] : [], allowsLocalGeographicDialling: allowsLocalGeographicDialling),
+            ndc,
+            $"{ndc}{sn}",
+            sn);
 
     internal static NonGeographicPhoneNumber CreateNonGeographicPhoneNumber(
         string trunkPrefix,
@@ -62,11 +60,10 @@ internal static class TestHelper
         string sn,
         bool allowLocalGeographicDialling = false,
         PhoneNumberHint phoneNumberHint = PhoneNumberHint.None) =>
-        new(phoneNumberHint)
-        {
-            Country = CreateCountryInfo(trunkPrefix: trunkPrefix, ndcLengths: ndc is not null ? [ndc.Length] : [], allowsLocalGeographicDialling: allowLocalGeographicDialling),
-            NationalDestinationCode = ndc,
-            NationalSignificantNumber = $"{ndc}{sn}",
-            SubscriberNumber = sn,
-        };
+        new(
+            phoneNumberHint,
+            CreateCountryInfo(trunkPrefix: trunkPrefix, ndcLengths: ndc is not null ? [ndc.Length] : [], allowsLocalGeographicDialling: allowLocalGeographicDialling),
+            ndc,
+            $"{ndc}{sn}",
+            sn);
 }
