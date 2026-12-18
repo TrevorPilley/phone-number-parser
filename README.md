@@ -205,7 +205,9 @@ Specific builds are included in the nuget package for:
 - .NET Framework 4.7.2 and 4.8
 - .NET Standard 2.1 - _supports .NET Core 3.0 or newer, .NET 5.0 or newer and Mono 6.4 or newer_
 
-All versions of .NET and .NET Framework which are still within their Microsoft support lifecycle  (excluding betas and release candidates) will be supported by this library. See [Microsoft .NET and .NET Core support lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core) and [Microsoft .NET Framework support lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-framework). Prior versions of .NET and .NET Core will retain support via the .NET Standard 2.1 build, older version of .NET Framework will not be supported.
+All versions of .NET which are still within their Microsoft support lifecycle (excluding betas and release candidates) will be supported by this library. See [Microsoft .NET and .NET Core support lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core). Prior versions of .NET and .NET Core will retain support via the .NET Standard 2.1 build.
+
+For .NET Framework, 4.7.2 and 4.8 will remain supported until they become end of life. See [Microsoft .NET Framework support lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-framework). Older version of .NET Framework will not be supported.
 
 ## Country support
 
