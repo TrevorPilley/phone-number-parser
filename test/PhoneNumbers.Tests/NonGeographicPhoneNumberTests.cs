@@ -3,6 +3,29 @@ namespace PhoneNumbers.Tests;
 public class NonGeographicPhoneNumberTests
 {
     [Fact]
+    public void Constructor_Sets_Properties_DomesticOnly()
+    {
+        var countryInfo = TestHelper.CreateCountryInfo();
+        var phoneNumber = new NonGeographicPhoneNumber(
+            PhoneNumberHint.DomesticOnly,
+            countryInfo,
+            "12345",
+            "12345667788",
+            "667788");
+
+        Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.True(phoneNumber.IsDomesticOnly);
+        Assert.False(phoneNumber.IsFreephone);
+        Assert.False(phoneNumber.IsMachineToMachine);
+        Assert.False(phoneNumber.IsPremiumRate);
+        Assert.False(phoneNumber.IsSharedCost);
+        Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
+        Assert.Equal("12345", phoneNumber.NationalDestinationCode);
+        Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);
+        Assert.Equal("667788", phoneNumber.SubscriberNumber);
+    }
+
+    [Fact]
     public void Constructor_Sets_Properties_Freephone()
     {
         var countryInfo = TestHelper.CreateCountryInfo();
@@ -14,6 +37,7 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDomesticOnly);
         Assert.True(phoneNumber.IsFreephone);
         Assert.False(phoneNumber.IsMachineToMachine);
         Assert.False(phoneNumber.IsPremiumRate);
@@ -36,6 +60,7 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDomesticOnly);
         Assert.False(phoneNumber.IsFreephone);
         Assert.True(phoneNumber.IsMachineToMachine);
         Assert.False(phoneNumber.IsPremiumRate);
@@ -58,6 +83,7 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDomesticOnly);
         Assert.False(phoneNumber.IsFreephone);
         Assert.False(phoneNumber.IsMachineToMachine);
         Assert.True(phoneNumber.IsPremiumRate);
@@ -80,6 +106,7 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDomesticOnly);
         Assert.False(phoneNumber.IsFreephone);
         Assert.False(phoneNumber.IsMachineToMachine);
         Assert.False(phoneNumber.IsPremiumRate);

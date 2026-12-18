@@ -46,4 +46,9 @@ public enum PhoneNumberHint
     /// The number is a machine-to-machine (M2M) number.
     /// </summary>
     MachineToMachine,
+
+    /// <summary>
+    /// The number can only be dialled domestically.
+    /// </summary>
+    DomesticOnly,
 }

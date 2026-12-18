@@ -85,6 +85,7 @@ Note however for numbering plans that do not use national destination codes but 
 
 Optional but can be one of:
 
+- `D` _a number which can only be dialled domestically, where Kind is N_
 - `F` _a Freephone number, where Kind is N_
 - `M` _a Machine-to-Machine (M2M) number, where Kind is N_
 - `N` _a National dialling only restriction where local dialling is usually allowed (AllowLocalGeographicDialling is set to true for the country), where Kind is G_

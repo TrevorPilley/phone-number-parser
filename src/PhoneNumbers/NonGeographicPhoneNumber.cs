@@ -24,6 +24,13 @@ public sealed class NonGeographicPhoneNumber : PhoneNumber, IEquatable<NonGeogra
     }
 
     /// <summary>
+    /// The number can only be dialled domestically.
+    /// </summary>
+    /// <remarks>This is an indication only based upon the data available for each country.</remarks>
+    public bool IsDomesticOnly =>
+        Hint == PhoneNumberHint.DomesticOnly;
+
+    /// <summary>
     /// The number is a freephone (toll-free) number.
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country.</remarks>
