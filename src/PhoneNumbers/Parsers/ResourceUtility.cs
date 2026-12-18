@@ -27,6 +27,7 @@ internal static class ResourceUtility
         value switch
         {
             Chars.Null => PhoneNumberHint.None,
+            'D' => PhoneNumberHint.DomesticOnly,
             'F' => PhoneNumberHint.Freephone,
             'M' => PhoneNumberHint.MachineToMachine,
             'N' => PhoneNumberHint.NationalDiallingOnly,
