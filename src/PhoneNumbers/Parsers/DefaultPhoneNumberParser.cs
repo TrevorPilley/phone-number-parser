@@ -89,34 +89,31 @@ internal class DefaultPhoneNumberParser : PhoneNumberParser
         {
             PhoneNumberKind.GeographicPhoneNumber =>
                 ParseResult.Success(
-                    new GeographicPhoneNumber(ndcAndSn.CountryNumber.Hint)
-                    {
-                        Country = Country,
-                        GeographicArea = ndcAndSn.CountryNumber.GeographicArea!,
-                        NationalDestinationCode = ndcAndSn.NationalDestinationCode!,
-                        NationalSignificantNumber = nsnValue,
-                        SubscriberNumber = ndcAndSn.SubscriberNumber!,
-                    }),
+                    new GeographicPhoneNumber(
+                        ndcAndSn.CountryNumber.Hint,
+                        Country,
+                        ndcAndSn.NationalDestinationCode!,
+                        nsnValue,
+                        ndcAndSn.SubscriberNumber!,
+                        ndcAndSn.CountryNumber.GeographicArea!)),
 
             PhoneNumberKind.MobilePhoneNumber =>
                 ParseResult.Success(
-                    new MobilePhoneNumber(ndcAndSn.CountryNumber.Hint)
-                    {
-                        Country = Country,
-                        NationalDestinationCode = ndcAndSn.NationalDestinationCode!,
-                        NationalSignificantNumber = nsnValue,
-                        SubscriberNumber = ndcAndSn.SubscriberNumber!,
-                    }),
+                    new MobilePhoneNumber(
+                        ndcAndSn.CountryNumber.Hint,
+                        Country,
+                        ndcAndSn.NationalDestinationCode!,
+                        nsnValue,
+                        ndcAndSn.SubscriberNumber!)),
 
             PhoneNumberKind.NonGeographicPhoneNumber =>
                 ParseResult.Success(
-                    new NonGeographicPhoneNumber(ndcAndSn.CountryNumber.Hint)
-                    {
-                        Country = Country,
-                        NationalDestinationCode = ndcAndSn.NationalDestinationCode!,
-                        NationalSignificantNumber = nsnValue,
-                        SubscriberNumber = ndcAndSn.SubscriberNumber!,
-                    }),
+                    new NonGeographicPhoneNumber(
+                        ndcAndSn.CountryNumber.Hint,
+                        Country,
+                        ndcAndSn.NationalDestinationCode!,
+                        nsnValue,
+                        ndcAndSn.SubscriberNumber!)),
 
             _ => base.ParseNsn(nsnValue),
         };

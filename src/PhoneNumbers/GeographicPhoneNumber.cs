@@ -9,10 +9,20 @@ public sealed class GeographicPhoneNumber : PhoneNumber, IEquatable<GeographicPh
     /// Initialises a new instance of the <see cref="GeographicPhoneNumber"/> class.
     /// </summary>
     /// <param name="phoneNumberHint">The <see cref="PhoneNumberHint"/> for the phone number.</param>
-    internal GeographicPhoneNumber(PhoneNumberHint phoneNumberHint)
-        : base(phoneNumberHint)
-    {
-    }
+    /// <param name="country">The country the phone number belongs to.</param>
+    /// <param name="nationalDestinationCode">The national destination code, if present.</param>
+    /// <param name="nationalSignificantNumber">The national significant number.</param>
+    /// <param name="subscriberNumber">The subscriber number.</param>
+    /// <param name="geographicArea">The geographic area assigned to the phone number.</param>
+    internal GeographicPhoneNumber(
+        PhoneNumberHint phoneNumberHint,
+        CountryInfo country,
+        string? nationalDestinationCode,
+        string nationalSignificantNumber,
+        string subscriberNumber,
+        string geographicArea)
+        : base(phoneNumberHint, country, nationalDestinationCode, nationalSignificantNumber, subscriberNumber) =>
+        GeographicArea = geographicArea;
 
     /// <summary>
     /// Gets the name of the geographic area the phone number the area code is allocated to.
@@ -20,7 +30,7 @@ public sealed class GeographicPhoneNumber : PhoneNumber, IEquatable<GeographicPh
     /// <remarks>
     /// This is an indication based upon the data available for each country and could be an individual city or larger region such as a county.
     /// </remarks>
-    public required string GeographicArea { get; init; }
+    public string GeographicArea { get; }
 
     /// <inheritdoc/>
     public override PhoneNumberKind Kind =>

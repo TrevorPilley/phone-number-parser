@@ -9,8 +9,17 @@ public sealed class NonGeographicPhoneNumber : PhoneNumber, IEquatable<NonGeogra
     /// Initialises a new instance of the <see cref="NonGeographicPhoneNumber"/> class.
     /// </summary>
     /// <param name="phoneNumberHint">The <see cref="PhoneNumberHint"/> for the phone number.</param>
-    internal NonGeographicPhoneNumber(PhoneNumberHint phoneNumberHint)
-        : base(phoneNumberHint)
+    /// <param name="country">The country the phone number belongs to.</param>
+    /// <param name="nationalDestinationCode">The national destination code, if present.</param>
+    /// <param name="nationalSignificantNumber">The national significant number.</param>
+    /// <param name="subscriberNumber">The subscriber number.</param>
+    internal NonGeographicPhoneNumber(
+        PhoneNumberHint phoneNumberHint,
+        CountryInfo country,
+        string? nationalDestinationCode,
+        string nationalSignificantNumber,
+        string subscriberNumber)
+        : base(phoneNumberHint, country, nationalDestinationCode, nationalSignificantNumber, subscriberNumber)
     {
     }
 
