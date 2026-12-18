@@ -74,8 +74,7 @@ public static class PhoneNumberExtensions
     internal static bool NdcIsOptional(this PhoneNumber phoneNumber) =>
         phoneNumber.Country.HasNationalDestinationCodes &&
         phoneNumber.Country.AllowsLocalGeographicDialling &&
-        phoneNumber.Kind == PhoneNumberKind.GeographicPhoneNumber &&
-        !((GeographicPhoneNumber)phoneNumber).NationalDiallingOnly;
+        phoneNumber is GeographicPhoneNumber { NationalDiallingOnly: false };
 
     private static bool IsNorthernIrelandLandline(this PhoneNumber phoneNumber) =>
         phoneNumber.Country == CountryInfo.UnitedKingdom &&
