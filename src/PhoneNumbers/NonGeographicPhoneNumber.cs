@@ -24,6 +24,13 @@ public sealed class NonGeographicPhoneNumber : PhoneNumber, IEquatable<NonGeogra
     }
 
     /// <summary>
+    /// The number is only dialled without a trunk prefix.
+    /// </summary>
+    /// <remarks>This is an indication only based upon the data available for each country and often paired with IsDomesticOnly.</remarks>
+    public bool IsDialledWithoutTrunkPrefix =>
+        Hint.HasFlag(PhoneNumberHint.DialledWithoutTrunkPrefix);
+
+    /// <summary>
     /// The number can only be dialled domestically.
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country.</remarks>

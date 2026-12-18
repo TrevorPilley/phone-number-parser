@@ -19,6 +19,7 @@ public class NonGeographicPhoneNumberTests
         Assert.False(phoneNumber.IsMachineToMachine);
         Assert.False(phoneNumber.IsPremiumRate);
         Assert.False(phoneNumber.IsSharedCost);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
         Assert.Equal("12345", phoneNumber.NationalDestinationCode);
         Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);
@@ -57,6 +58,7 @@ public class NonGeographicPhoneNumberTests
         Assert.False(phoneNumber.IsMachineToMachine);
         Assert.False(phoneNumber.IsPremiumRate);
         Assert.False(phoneNumber.IsSharedCost);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
         Assert.Equal("12345", phoneNumber.NationalDestinationCode);
         Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);
@@ -80,6 +82,7 @@ public class NonGeographicPhoneNumberTests
         Assert.True(phoneNumber.IsMachineToMachine);
         Assert.False(phoneNumber.IsPremiumRate);
         Assert.False(phoneNumber.IsSharedCost);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
         Assert.Equal("12345", phoneNumber.NationalDestinationCode);
         Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);
@@ -103,6 +106,7 @@ public class NonGeographicPhoneNumberTests
         Assert.False(phoneNumber.IsMachineToMachine);
         Assert.True(phoneNumber.IsPremiumRate);
         Assert.False(phoneNumber.IsSharedCost);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
         Assert.Equal("12345", phoneNumber.NationalDestinationCode);
         Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);
@@ -126,6 +130,31 @@ public class NonGeographicPhoneNumberTests
         Assert.False(phoneNumber.IsMachineToMachine);
         Assert.False(phoneNumber.IsPremiumRate);
         Assert.True(phoneNumber.IsSharedCost);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
+        Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
+        Assert.Equal("12345", phoneNumber.NationalDestinationCode);
+        Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);
+        Assert.Equal("667788", phoneNumber.SubscriberNumber);
+    }
+
+    [Fact]
+    public void Constructor_Sets_Properties_DialledWithoutTrunkPrefix()
+    {
+        var countryInfo = TestHelper.CreateCountryInfo();
+        var phoneNumber = new NonGeographicPhoneNumber(
+            PhoneNumberHint.DialledWithoutTrunkPrefix,
+            countryInfo,
+            "12345",
+            "12345667788",
+            "667788");
+
+        Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDomesticOnly);
+        Assert.False(phoneNumber.IsFreephone);
+        Assert.False(phoneNumber.IsMachineToMachine);
+        Assert.False(phoneNumber.IsPremiumRate);
+        Assert.False(phoneNumber.IsSharedCost);
+        Assert.True(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
         Assert.Equal("12345", phoneNumber.NationalDestinationCode);
         Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);

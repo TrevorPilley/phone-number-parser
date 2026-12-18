@@ -52,4 +52,9 @@ public enum PhoneNumberHint
     /// The number can only be dialled domestically.
     /// </summary>
     DomesticOnly = 1 << 7,
+
+    /// <summary>
+    /// The number can only be dialled without a trunk prefix.
+    /// </summary>
+    DialledWithoutTrunkPrefix = 1 << 8,
 }

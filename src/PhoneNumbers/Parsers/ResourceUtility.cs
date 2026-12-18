@@ -33,6 +33,7 @@ internal static class ResourceUtility
             'R' => PhoneNumberHint.PremiumRate,
             'S' => PhoneNumberHint.SharedCost,
             'V' => PhoneNumberHint.Virtual,
+            'W' => PhoneNumberHint.DialledWithoutTrunkPrefix,
             _ => throw new NotSupportedException(value.ToString()),
         };
 
