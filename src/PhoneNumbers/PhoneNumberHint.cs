@@ -3,6 +3,7 @@ namespace PhoneNumbers;
 /// <summary>
 /// The usage hint for a phone number.
 /// </summary>
+[System.Flags]
 public enum PhoneNumberHint
 {
     /// <summary>
@@ -15,40 +16,40 @@ public enum PhoneNumberHint
     /// destination code is closed and requires the full national number to be dialled
     /// due to number shortages.
     /// </summary>
-    NationalDiallingOnly,
+    NationalDiallingOnly = 1 << 0,
 
     /// <summary>
     /// The number is likely a virtual number.
     /// </summary>
-    Virtual,
+    Virtual = 1 << 1,
 
     /// <summary>
     /// The number is likely for a pager.
     /// </summary>
-    Pager,
+    Pager = 1 << 2,
 
     /// <summary>
     /// The number is a freephone (toll-free) number.
     /// </summary>
-    Freephone,
+    Freephone = 1 << 3,
 
     /// <summary>
     /// The number is a premium rate number.
     /// </summary>
-    PremiumRate,
+    PremiumRate = 1 << 4,
 
     /// <summary>
     /// The number is a shared cost number.
     /// </summary>
-    SharedCost,
+    SharedCost = 1 << 5,
 
     /// <summary>
     /// The number is a machine-to-machine (M2M) number.
     /// </summary>
-    MachineToMachine,
+    MachineToMachine = 1 << 6,
 
     /// <summary>
     /// The number can only be dialled domestically.
     /// </summary>
-    DomesticOnly,
+    DomesticOnly = 1 << 7,
 }

@@ -52,7 +52,7 @@ public static CountryInfo CountryName { get; } = new()
 
 The structure of the file is pipe `|` delimited and the "columns" are as follows:
 
-`Kind|NationalDestinationCodeRanges|GeographicalArea|SubscriberNumberRanges|Hint`
+`Kind|NationalDestinationCodeRanges|GeographicalArea|SubscriberNumberRanges|Hints`
 
 #### Kind
 
@@ -81,9 +81,9 @@ Can be specified in the same way as national destination code ranges.
 
 Note however for numbering plans that do not use national destination codes but have variable length subscriber numbers which all start with the same digits, each segment needs specifying individually by length. For example, if the numbering plan states NSN starting 26 with a min length of 6 and a max length of 7 the data file would need to contain `260000-269999,2600000-2699999`. If it was defined as `260000-2699999` it would incorrectly include the number `2599999`.
 
-#### Hint
+#### Hints
 
-Optional but can be one of:
+Optional but can be one or more of the following separated by a comma:
 
 - `D` _a number which can only be dialled domestically, where Kind is N_
 - `F` _a Freephone number, where Kind is N_

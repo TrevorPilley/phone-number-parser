@@ -28,35 +28,35 @@ public sealed class NonGeographicPhoneNumber : PhoneNumber, IEquatable<NonGeogra
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country.</remarks>
     public bool IsDomesticOnly =>
-        Hint == PhoneNumberHint.DomesticOnly;
+        Hint.HasFlag(PhoneNumberHint.DomesticOnly);
 
     /// <summary>
     /// The number is a freephone (toll-free) number.
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country.</remarks>
     public bool IsFreephone =>
-        Hint == PhoneNumberHint.Freephone;
+        Hint.HasFlag(PhoneNumberHint.Freephone);
 
     /// <summary>
     /// The number is a machine-to-machine (M2M) number.
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country.</remarks>
     public bool IsMachineToMachine =>
-        Hint == PhoneNumberHint.MachineToMachine;
+        Hint.HasFlag(PhoneNumberHint.MachineToMachine);
 
     /// <summary>
     /// The number is a premium rate number.
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country.</remarks>
     public bool IsPremiumRate =>
-        Hint == PhoneNumberHint.PremiumRate;
+        Hint.HasFlag(PhoneNumberHint.PremiumRate);
 
     /// <summary>
     /// The number is a shared cost number.
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country.</remarks>
     public bool IsSharedCost =>
-        Hint == PhoneNumberHint.SharedCost;
+        Hint.HasFlag(PhoneNumberHint.SharedCost);
 
     /// <inheritdoc/>
     public override PhoneNumberKind Kind =>

@@ -28,14 +28,14 @@ public sealed class MobilePhoneNumber : PhoneNumber, IEquatable<MobilePhoneNumbe
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country.</remarks>
     public bool IsPager =>
-        Hint == PhoneNumberHint.Pager;
+        Hint.HasFlag(PhoneNumberHint.Pager);
 
     /// <summary>
     /// The mobile number is likely a virtual number.
     /// </summary>
     /// <remarks>This is an indication only based upon the data available for each country (see https://en.wikipedia.org/wiki/Virtual_number for further details).</remarks>
     public bool IsVirtual =>
-        Hint == PhoneNumberHint.Virtual;
+        Hint.HasFlag(PhoneNumberHint.Virtual);
 
     /// <inheritdoc/>
     public override PhoneNumberKind Kind =>
