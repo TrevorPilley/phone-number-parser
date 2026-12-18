@@ -93,6 +93,7 @@ Optional but can be one of:
 - `R` _a Premium rate number, where Kind is N_
 - `S` _a Shared cost number, where Kind is N_
 - `V` _a Virtual number (e.g. personal number), where Kind is M_
+- `W` _a number which can only be dialled without a trunk prefix, where Kind is N_
 
 #### Comments
 

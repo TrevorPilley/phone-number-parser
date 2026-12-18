@@ -22,6 +22,7 @@ public class DefaultPhoneNumberParserTests_TH_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.Thailand, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);

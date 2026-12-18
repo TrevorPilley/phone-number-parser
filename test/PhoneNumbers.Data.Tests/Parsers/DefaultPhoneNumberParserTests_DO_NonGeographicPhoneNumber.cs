@@ -74,6 +74,7 @@ public class DefaultPhoneNumberParserTests_DO_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.DominicanRepublic, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);

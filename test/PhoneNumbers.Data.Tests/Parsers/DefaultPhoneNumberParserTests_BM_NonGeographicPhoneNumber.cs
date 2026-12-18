@@ -38,6 +38,7 @@ public class DefaultPhoneNumberParserTests_BM_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.Bermuda, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);

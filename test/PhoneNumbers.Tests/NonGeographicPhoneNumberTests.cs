@@ -14,6 +14,7 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.True(phoneNumber.IsDomesticOnly);
         Assert.False(phoneNumber.IsFreephone);
         Assert.False(phoneNumber.IsMachineToMachine);
@@ -37,6 +38,7 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(phoneNumber.IsDomesticOnly);
         Assert.True(phoneNumber.IsFreephone);
         Assert.False(phoneNumber.IsMachineToMachine);
@@ -60,6 +62,7 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(phoneNumber.IsDomesticOnly);
         Assert.False(phoneNumber.IsFreephone);
         Assert.True(phoneNumber.IsMachineToMachine);
@@ -83,6 +86,7 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(phoneNumber.IsDomesticOnly);
         Assert.False(phoneNumber.IsFreephone);
         Assert.False(phoneNumber.IsMachineToMachine);
@@ -106,11 +110,36 @@ public class NonGeographicPhoneNumberTests
             "667788");
 
         Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.False(phoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(phoneNumber.IsDomesticOnly);
         Assert.False(phoneNumber.IsFreephone);
         Assert.False(phoneNumber.IsMachineToMachine);
         Assert.False(phoneNumber.IsPremiumRate);
         Assert.True(phoneNumber.IsSharedCost);
+        Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
+        Assert.Equal("12345", phoneNumber.NationalDestinationCode);
+        Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);
+        Assert.Equal("667788", phoneNumber.SubscriberNumber);
+    }
+
+    [Fact]
+    public void Constructor_Sets_Properties_DialledWithoutTrunkPrefix()
+    {
+        var countryInfo = TestHelper.CreateCountryInfo();
+        var phoneNumber = new NonGeographicPhoneNumber(
+            PhoneNumberHint.DialledWithoutTrunkPrefix,
+            countryInfo,
+            "12345",
+            "12345667788",
+            "667788");
+
+        Assert.Equal(countryInfo, phoneNumber.Country);
+        Assert.True(phoneNumber.IsDialledWithoutTrunkPrefix);
+        Assert.False(phoneNumber.IsDomesticOnly);
+        Assert.False(phoneNumber.IsFreephone);
+        Assert.False(phoneNumber.IsMachineToMachine);
+        Assert.False(phoneNumber.IsPremiumRate);
+        Assert.False(phoneNumber.IsSharedCost);
         Assert.Equal(PhoneNumberKind.NonGeographicPhoneNumber, phoneNumber.Kind);
         Assert.Equal("12345", phoneNumber.NationalDestinationCode);
         Assert.Equal("12345667788", phoneNumber.NationalSignificantNumber);
