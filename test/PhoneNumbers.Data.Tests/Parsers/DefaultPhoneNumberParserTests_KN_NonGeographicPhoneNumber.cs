@@ -38,6 +38,7 @@ public class DefaultPhoneNumberParserTests_KN_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.SaintKittsAndNevis, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);

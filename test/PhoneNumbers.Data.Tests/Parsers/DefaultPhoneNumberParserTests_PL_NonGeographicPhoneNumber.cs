@@ -24,6 +24,7 @@ public class DefaultPhoneNumberParserTests_PL_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.Poland, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);
@@ -48,6 +49,7 @@ public class DefaultPhoneNumberParserTests_PL_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.Poland, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);
@@ -72,6 +74,7 @@ public class DefaultPhoneNumberParserTests_PL_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.Poland, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);
@@ -96,6 +99,7 @@ public class DefaultPhoneNumberParserTests_PL_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.Poland, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);
@@ -120,6 +124,7 @@ public class DefaultPhoneNumberParserTests_PL_NonGeographicPhoneNumber
 
         var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
         Assert.Equal(CountryInfo.Poland, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
         Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
         Assert.False(nonGeographicPhoneNumber.IsFreephone);
         Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);
