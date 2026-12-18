@@ -42,7 +42,7 @@ public sealed class GeographicPhoneNumber : PhoneNumber, IEquatable<GeographicPh
     /// </summary>
     /// <remarks>This property should never be used directly except from the NdcIsOptional extension method.</remarks>
     internal bool NationalDiallingOnly =>
-        Hint == PhoneNumberHint.NationalDiallingOnly;
+        Hint.HasFlag(PhoneNumberHint.NationalDiallingOnly);
 
     /// <summary>
     /// Determines whether two specified <see cref="GeographicPhoneNumber"/> objects are not equal.
