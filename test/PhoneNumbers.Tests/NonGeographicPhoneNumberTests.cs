@@ -27,6 +27,21 @@ public class NonGeographicPhoneNumberTests
     }
 
     [Fact]
+    public void Constructor_Sets_Properties_DomesticOnly_Freephone()
+    {
+        var countryInfo = TestHelper.CreateCountryInfo();
+        var phoneNumber = new NonGeographicPhoneNumber(
+            PhoneNumberHint.DomesticOnly | PhoneNumberHint.Freephone,
+            countryInfo,
+            "12345",
+            "12345667788",
+            "667788");
+
+        Assert.True(phoneNumber.IsDomesticOnly);
+        Assert.True(phoneNumber.IsFreephone);
+    }
+
+    [Fact]
     public void Constructor_Sets_Properties_Freephone()
     {
         var countryInfo = TestHelper.CreateCountryInfo();

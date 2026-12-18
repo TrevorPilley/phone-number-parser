@@ -5,7 +5,7 @@ namespace PhoneNumbers.Parsers;
 internal static class ResourceUtility
 {
     // The file format is as follows (spaces for readability, not present in the file):
-    // Kind | NDC Range(s) | Geographic Area | SN Range(s) | Hint
+    // Kind | NDC Range(s) | Geographic Area | SN Range(s) | Hints
     internal static List<CountryNumber> ReadCountryNumbers(string name) =>
         [.. ReadLines(name)
             .Select(x => x.Split(Chars.Pipe))
@@ -13,11 +13,10 @@ internal static class ResourceUtility
             {
                 System.Diagnostics.Debug.Assert(x.Length == 5);
                 System.Diagnostics.Debug.Assert(x[0].Length == 1);
-                System.Diagnostics.Debug.Assert(x[4].Length <= 1);
 
                 return new CountryNumber(
                     x[2].Length > 0 ? x[2] : null,
-                    ParseNumberHint(x[4].Length > 0 ? x[4][0] : Chars.Null),
+                    ParseNumberHints(x[4]),
                     ParseNumberKind(x[0][0]),
                     x[1].Length > 0 ? ParseNumberRanges(x[1]) : null,
                     ParseNumberRanges(x[3]));
@@ -26,7 +25,6 @@ internal static class ResourceUtility
     private static PhoneNumberHint ParseNumberHint(char value) =>
         value switch
         {
-            Chars.Null => PhoneNumberHint.None,
             'D' => PhoneNumberHint.DomesticOnly,
             'F' => PhoneNumberHint.Freephone,
             'M' => PhoneNumberHint.MachineToMachine,
@@ -38,6 +36,21 @@ internal static class ResourceUtility
             'W' => PhoneNumberHint.DialledWithoutTrunkPrefix,
             _ => throw new NotSupportedException(value.ToString()),
         };
+
+    private static PhoneNumberHint ParseNumberHints(string value)
+    {
+        var hint = PhoneNumberHint.None;
+
+        foreach (var character in value)
+        {
+            if (character != Chars.Comma)
+            {
+                hint |= ParseNumberHint(character);
+            }
+        }
+
+        return hint;
+    }
 
     private static PhoneNumberKind ParseNumberKind(char value) =>
         value switch
