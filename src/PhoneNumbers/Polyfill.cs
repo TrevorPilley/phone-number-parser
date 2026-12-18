@@ -128,23 +128,20 @@ namespace PhoneNumbers
 
         #endif //!NET8_0_OR_GREATER
 
-        #if NETFRAMEWORK || NETSTANDARD2_1
+        #if NETFRAMEWORK
 
         internal static int IndexOf(this string target, char value, System.StringComparison comparisonType) =>
             target.IndexOf(value.ToString(), comparisonType);
 
-        internal static HashSet<TSource> ToHashSet<TSource>(this IEnumerable<TSource> source) =>
-            new HashSet<TSource>(source);
+        #endif //NETFRAMEWORK
+
+        #if !NET7_0_OR_GREATER
 
         extension(System.Int64 target)
         {
             internal static long Parse(ReadOnlySpan<char> value, IFormatProvider? provider) =>
                 long.Parse(value.ToString(), System.Globalization.NumberStyles.Integer, provider);
         }
-
-        #endif //NETFRAMEWORK || NETSTANDARD2_1
-
-        #if !NET7_0_OR_GREATER
 
         extension(ArgumentException)
         {
