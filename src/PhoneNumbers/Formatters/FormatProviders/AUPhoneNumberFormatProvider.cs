@@ -13,8 +13,7 @@ internal sealed class AUPhoneNumberFormatProvider : ComplexPhoneNumberFormatProv
 
     protected override string ProvideFormat(PhoneNumber phoneNumber, bool international)
     {
-        if (phoneNumber is NonGeographicPhoneNumber nonGeographicPhoneNumber &&
-            nonGeographicPhoneNumber.IsFreephone)
+        if (phoneNumber is NonGeographicPhoneNumber { IsFreephone: true })
         {
             return "#### ### ###";
         }
