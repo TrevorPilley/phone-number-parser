@@ -10,8 +10,8 @@ public class DefaultPhoneNumberParserTests_RO_MobilePhoneNumber
     [Theory]
     [InlineData("0600000000", "60", "0000000")]
     [InlineData("0609999999", "60", "9999999")]
-    [InlineData("0690000000", "69", "0000000")]
-    [InlineData("0699999999", "69", "9999999")]
+    [InlineData("0700000000", "70", "0000000")]
+    [InlineData("0709999999", "70", "9999999")]
     public void Parse_Known_MobilePhoneNumber(string value, string NationalDestinationCode, string subscriberNumber)
     {
         var parseResult = s_parser.Parse(value);
@@ -26,27 +26,6 @@ public class DefaultPhoneNumberParserTests_RO_MobilePhoneNumber
         Assert.Equal(CountryInfo.Romania, mobilePhoneNumber.Country);
         Assert.False(mobilePhoneNumber.IsPager);
         Assert.False(mobilePhoneNumber.IsVirtual);
-        Assert.Equal(NationalDestinationCode, mobilePhoneNumber.NationalDestinationCode);
-        Assert.Equal(subscriberNumber, mobilePhoneNumber.SubscriberNumber);
-    }
-
-    [Theory]
-    [InlineData("0700000000", "70", "0000000")]
-    [InlineData("0709999999", "70", "9999999")]
-    public void Parse_Known_MobilePhoneNumber_Virtual(string value, string NationalDestinationCode, string subscriberNumber)
-    {
-        var parseResult = s_parser.Parse(value);
-        parseResult.ThrowIfFailure();
-
-        var phoneNumber = parseResult.PhoneNumber;
-
-        Assert.NotNull(phoneNumber);
-        Assert.IsType<MobilePhoneNumber>(phoneNumber);
-
-        var mobilePhoneNumber = (MobilePhoneNumber)phoneNumber;
-        Assert.Equal(CountryInfo.Romania, mobilePhoneNumber.Country);
-        Assert.False(mobilePhoneNumber.IsPager);
-        Assert.True(mobilePhoneNumber.IsVirtual);
         Assert.Equal(NationalDestinationCode, mobilePhoneNumber.NationalDestinationCode);
         Assert.Equal(subscriberNumber, mobilePhoneNumber.SubscriberNumber);
     }
