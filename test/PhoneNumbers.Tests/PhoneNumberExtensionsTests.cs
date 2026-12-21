@@ -42,6 +42,8 @@ public class PhoneNumberExtensionsTests
     [InlineData("FR", "+594594299700", "0594299700")]      // French Guiana from France
     [InlineData("BY", "+49228141177", "8~1049228141177")]  // Germany number from Belarus
     [InlineData("ES", "+35020074636", "0035020074636")]    // Gibraltar from Spain
+    [InlineData("AU", "+611800900090", "1800900090")]      // Australia Freephone from Australia
+    [InlineData("GB", "+611801900090", "<number_not_reachable>")] // Australia Freephone from UK
     public void NumberToDialFrom_CountryInfo(string sourceCountryCode, string destination, string expected) =>
         Assert.Equal(
             expected,
@@ -103,6 +105,8 @@ public class PhoneNumberExtensionsTests
     [InlineData("+375172171185", "+375162972325", "8162972325")]     // Belarus Geo to Geo different NDC
     [InlineData("+375172171185", "+49228141177", "8~1049228141177")] // Belarus to Germany
     [InlineData("+34912582852", "+35020074636", "0035020074636")]    // Spain to Gibraltar
+    [InlineData("+61399636800", "+611800900090", "1800900090")]      // Australia Freephone from Australia
+    [InlineData("+441142726444", "+611801900090", "<number_not_reachable>")] // Australia Freephone from UK
     public void NumberToDialFrom_PhoneNumber(string source, string destination, string expected) =>
         Assert.Equal(
             expected,
