@@ -33,12 +33,12 @@ internal class SimplePhoneNumberFormatProvider : PhoneNumberFormatProvider
             x => GenerateMask(x.Item1, x.Item2));
 
         if (international ||
-            (!phoneNumber.Country.HasTrunkPrefix && !phoneNumber.HasNationalDestinationCode))
+            (!phoneNumber.IsDialledWithTrunkPrefix() && !phoneNumber.HasNationalDestinationCode))
         {
             return initialMask;
         }
 
-        var trunkPrefix = phoneNumber.Country.TrunkPrefix;
+        var trunkPrefix = phoneNumber.IsDialledWithTrunkPrefix() ? phoneNumber.Country.TrunkPrefix : null;
         var ndcIsOptional = phoneNumber.NdcIsOptional();
         var maskLength = initialMask.Length
             + (trunkPrefix?.Length ?? 0)

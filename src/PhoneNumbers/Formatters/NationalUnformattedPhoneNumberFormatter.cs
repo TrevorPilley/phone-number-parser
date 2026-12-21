@@ -20,7 +20,7 @@ internal sealed class NationalUnformattedPhoneNumberFormatter : PhoneNumberForma
 
     /// <inheritdoc/>
     internal override string Format(PhoneNumber phoneNumber) =>
-        phoneNumber.Country.HasTrunkPrefix
+        phoneNumber.IsDialledWithTrunkPrefix()
             ? $"{phoneNumber.Country.TrunkPrefix}{phoneNumber.NationalSignificantNumber}"
             : phoneNumber.NationalSignificantNumber;
 }

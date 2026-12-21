@@ -66,6 +66,9 @@ public static class PhoneNumberExtensions
         return NumberToDialFrom(destination, source.Country);
     }
 
+    internal static bool IsDialledWithTrunkPrefix(this PhoneNumber phoneNumber) =>
+        phoneNumber.Country.HasTrunkPrefix;
+
     /// <summary>
     /// Gets a value indicating if the National Destination Code is optional for the specified <see cref="PhoneNumber"/> instance.
     /// </summary>

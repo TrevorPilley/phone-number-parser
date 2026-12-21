@@ -25,7 +25,7 @@ internal sealed class BasicPhoneNumberFormatProvider : PhoneNumberFormatProvider
             phoneNumber.NationalSignificantNumber.Length,
             GenerateMask);
 
-        return international || !phoneNumber.Country.HasTrunkPrefix
+        return international || !phoneNumber.IsDialledWithTrunkPrefix()
             ? initialMask
             : $"{phoneNumber.Country.TrunkPrefix}{initialMask}";
     }
