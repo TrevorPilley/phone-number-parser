@@ -22,6 +22,12 @@ public static class PhoneNumberExtensions
             return destination.ToString("U");
         }
 
+        if (destination.Country != countryInfo &&
+            destination is NonGeographicPhoneNumber { IsDomesticOnly: true })
+        {
+            return "<number_not_reachable>";
+        }
+
         if (countryInfo.InternationalCallPrefixes.TryGetValue(destination.Country.CallingCode, out var callPrefix))
         {
             return $"{callPrefix}{destination.NationalSignificantNumber}";
@@ -67,7 +73,8 @@ public static class PhoneNumberExtensions
     }
 
     internal static bool IsDialledWithTrunkPrefix(this PhoneNumber phoneNumber) =>
-        phoneNumber.Country.HasTrunkPrefix;
+        phoneNumber.Country.HasTrunkPrefix &&
+        phoneNumber is not NonGeographicPhoneNumber { IsDialledWithoutTrunkPrefix: true };
 
     /// <summary>
     /// Gets a value indicating if the National Destination Code is optional for the specified <see cref="PhoneNumber"/> instance.

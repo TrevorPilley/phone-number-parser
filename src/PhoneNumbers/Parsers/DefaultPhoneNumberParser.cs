@@ -52,7 +52,9 @@ internal class DefaultPhoneNumberParser : PhoneNumberParser
 
                 foreach (var countryNumber in CountryNumbers)
                 {
-                    if ((ndc.IsEmpty || countryNumber.NationalDestinationCodeRanges.ContainsAny(ndc)) &&
+                    // Necessary for any country (e.g. Australia) where some numbers don't have an NDC but their SNs are in the same range as numbers with an NDC.
+                    if (((!ndc.IsEmpty && countryNumber.NationalDestinationCodeRanges.ContainsAny(ndc)) ||
+                        ndc.IsEmpty && countryNumber.NationalDestinationCodeRanges == null) &&
                         countryNumber.SubscriberNumberRanges.ContainsAny(sn))
                     {
                         return (ndc.IsEmpty ? null : ndc.ToString(), sn.ToString(), countryNumber);

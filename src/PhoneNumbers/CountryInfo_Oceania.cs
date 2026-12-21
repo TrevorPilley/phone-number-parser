@@ -38,7 +38,7 @@ public partial class CountryInfo
         Iso3166Alpha3Code = "AUS",
         IsOecdMember = true,
         Name = "Australia",
-        NdcLengths = s_ndc_3_2_1,
+        NdcLengths = s_ndc_3_2_1_0,
         NsnLengths = s_nsn_5_6_7_8_9_10,
         TrunkPrefix = "0",
     };

@@ -52,7 +52,7 @@ public class CountryInfo_Oceania_Tests
         Assert.Equal("AUS", countryInfo.Iso3166Alpha3Code);
         Assert.True(countryInfo.IsOecdMember);
         Assert.Equal("Australia", countryInfo.Name);
-        Assert.Equal([3, 2, 1], countryInfo.NdcLengths);
+        Assert.Equal([3, 2, 1, 0], countryInfo.NdcLengths);
         Assert.Equal([5, 6, 7, 8, 9, 10], countryInfo.NsnLengths);
         Assert.False(countryInfo.SharesCallingCode);
         Assert.Equal("0", countryInfo.TrunkPrefix);
