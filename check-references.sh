@@ -16,8 +16,8 @@ find "$repo_root/src/PhoneNumbers/DataFiles" -type f -print | sort > "$files_fil
 
 while IFS= read -r file; do
   filename="${file##*/}"
-  grep '^# Reference: https://www\.itu\.int' "$file" |
-    sed 's/^# Reference: //' > "$references_file"
+  grep -E '^# Reference( [0-9]+)?: https://www\.itu\.int' "$file" |
+    sed -e 's/^# Reference: //' -e 's/^# Reference [0-9][0-9]*: //' > "$references_file"
 
   if [ ! -s "$references_file" ]; then
     printf '| `%s` | skipped | — |\n' "$filename"
