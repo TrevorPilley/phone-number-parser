@@ -2,3 +2,6 @@
 	path = utilities/phone-number-utilities-testgenerator
 	url = https://github.com/TrevorPilley/phone-number-utilities-testgenerator
     branch = main
+[submodule "DataGenerator"]
+	path = utilities/phone-number-utilities-datagenerator
+	url = https://github.com/TrevorPilley/phone-number-utilities-datagenerator
