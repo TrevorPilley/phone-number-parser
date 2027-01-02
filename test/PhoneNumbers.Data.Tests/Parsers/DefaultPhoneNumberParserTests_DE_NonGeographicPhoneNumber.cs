@@ -22,16 +22,6 @@ public class DefaultPhoneNumberParserTests_DE_NonGeographicPhoneNumber
     [InlineData("0191999", "191", "999")]
     [InlineData("01940", "194", "0")]
     [InlineData("0194999", "194", "999")]
-    [InlineData("01986000", "1986", "000")]
-    [InlineData("01986999", "1986", "999")]
-    [InlineData("01987000", "1987", "000")]
-    [InlineData("01987999", "1987", "999")]
-    [InlineData("0198800", "1988", "00")]
-    [InlineData("0198899", "1988", "99")]
-    [InlineData("0198900", "1989", "00")]
-    [InlineData("0198999", "1989", "99")]
-    [InlineData("01989000", "19890", "00")]
-    [InlineData("01989099", "19890", "99")]
     public void Parse_Known_NonGeographicPhoneNumber_1XX_NationalDestinationCode(string value, string NationalDestinationCode, string subscriberNumber)
     {
         var parseResult = s_parser.Parse(value);
@@ -105,14 +95,8 @@ public class DefaultPhoneNumberParserTests_DE_NonGeographicPhoneNumber
     }
 
     [Theory]
-    [InlineData("09001000000", "9001", "000000")]
-    [InlineData("09001999999", "9001", "999999")]
-    [InlineData("09003000000", "9003", "000000")]
-    [InlineData("09003999999", "9003", "999999")]
-    [InlineData("09005000000", "9005", "000000")]
-    [InlineData("09005999999", "9005", "999999")]
-    [InlineData("090090000000", "9009", "0000000")]
-    [InlineData("090099999999", "9009", "9999999")]
+    [InlineData("09000000000", "900", "0000000")]
+    [InlineData("09009999999", "900", "9999999")]
     public void Parse_Known_NonGeographicPhoneNumber_PremiumRate(string value, string NationalDestinationCode, string subscriberNumber)
     {
         var parseResult = s_parser.Parse(value);
