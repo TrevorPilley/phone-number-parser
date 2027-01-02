@@ -1,5 +1,8 @@
-# Reference: https://www.rtr.at/TKP/was_wir_tun/telekommunikation/nummerierung/Austrian_Numbering_Plan_2011-03-30.pdf
-# Reference Date: 30/03/2011
+# Reference 1: https://www.rtr.at/en/tk/E129
+# Reference 2: https://www.rtr.at/TKP/was_wir_tun/telekommunikation/nummerierung/Austrian_Numbering_Plan_2011-03-30.xls
+# Reference 2 Date: 2011-03-30
+# Reference 3: https://www.rtr.at/TKP/was_wir_tun/telekommunikation/nummerierung/Austrian_Numbering_Plan_2011-03-30.pdf
+# Reference 4: https://en.wikipedia.org/wiki/Telephone_numbers_in_Austria
 G|1|Wien|000-999999999999|
 G|2142|Gattendorf|000-999999999|
 G|2143|Kittsee|000-999999999|
@@ -596,6 +599,7 @@ G|4875|Matrei in Osttirol|000-999999999|
 G|4876|Kals am Großglockner|000-999999999|
 G|4877|Prägraten am Großvenediger|000-999999999|
 G|4879|Sankt Veit in Defereggen|000-999999999|
+N|501-509,517||00-9999999999|
 G|512|Innsbruck|000-9999999999|
 G|5212|Seefeld in Tirol|000-999999999|
 G|5213|Scharnitz|000-999999999|
@@ -728,6 +732,7 @@ G|5675|Tannheim|000-999999999|
 G|5676|Jungholz|000-999999999|
 G|5677|Vils|000-999999999|
 G|5678|Weißenbach am Lech|000-999999999|
+N|57,59||000-99999999999|
 G|6131|Obertraun|000-999999999|
 G|6132|Bad Ischl|000-999999999|
 G|6133|Ebensee|000-999999999|
@@ -825,7 +830,7 @@ G|6588|Lofer|000-999999999|
 G|6589|Unken|000-999999999|
 G|662|Salzburg|000-9999999999|
 M|67-69||00000-99999999999|
-N|711,718,780,804,810,820-821||000000-9999999999|
+N|711,718,720,780,804,810,820-821||000000-9999999999|
 G|7211|Reichenau im Mühlkreis|000-999999999|
 G|7212|Zwettl an der Rodl|000-999999999|
 G|7213|Bad Leonfelden|000-999999999|

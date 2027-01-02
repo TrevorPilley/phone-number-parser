@@ -8,10 +8,45 @@ public class DefaultPhoneNumberParserTests_AT_NonGeographicPhoneNumber
     private static readonly PhoneNumberParser s_parser = DefaultPhoneNumberParser.Create(CountryInfo.Austria);
 
     [Theory]
+    [InlineData("050100", "501", "00")]
+    [InlineData("05019999999999", "501", "9999999999")]
+    [InlineData("050900", "509", "00")]
+    [InlineData("05099999999999", "509", "9999999999")]
+    [InlineData("051700", "517", "00")]
+    [InlineData("05179999999999", "517", "9999999999")]
+    [InlineData("057000", "57", "000")]
+    [InlineData("05799999999999", "57", "99999999999")]
+    [InlineData("059000", "59", "000")]
+    [InlineData("05999999999999", "59", "99999999999")]
+    public void Parse_Known_NonGeographicPhoneNumber_5XX_NationalDestinationCode(string value, string NationalDestinationCode, string subscriberNumber)
+    {
+        var parseResult = s_parser.Parse(value);
+        parseResult.ThrowIfFailure();
+
+        var phoneNumber = parseResult.PhoneNumber;
+
+        Assert.NotNull(phoneNumber);
+        Assert.IsType<NonGeographicPhoneNumber>(phoneNumber);
+
+        var nonGeographicPhoneNumber = (NonGeographicPhoneNumber)phoneNumber;
+        Assert.Equal(CountryInfo.Austria, nonGeographicPhoneNumber.Country);
+        Assert.False(nonGeographicPhoneNumber.IsDialledWithoutTrunkPrefix);
+        Assert.False(nonGeographicPhoneNumber.IsDomesticOnly);
+        Assert.False(nonGeographicPhoneNumber.IsFreephone);
+        Assert.False(nonGeographicPhoneNumber.IsMachineToMachine);
+        Assert.False(nonGeographicPhoneNumber.IsPremiumRate);
+        Assert.False(nonGeographicPhoneNumber.IsSharedCost);
+        Assert.Equal(NationalDestinationCode, nonGeographicPhoneNumber.NationalDestinationCode);
+        Assert.Equal(subscriberNumber, nonGeographicPhoneNumber.SubscriberNumber);
+    }
+
+    [Theory]
     [InlineData("0711000000", "711", "000000")]
     [InlineData("07119999999999", "711", "9999999999")]
     [InlineData("0718000000", "718", "000000")]
     [InlineData("07189999999999", "718", "9999999999")]
+    [InlineData("0720000000", "720", "000000")]
+    [InlineData("07209999999999", "720", "9999999999")]
     [InlineData("0780000000", "780", "000000")]
     [InlineData("07809999999999", "780", "9999999999")]
     public void Parse_Known_NonGeographicPhoneNumber_7XX_NationalDestinationCode(string value, string NationalDestinationCode, string subscriberNumber)
